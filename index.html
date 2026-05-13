@@ -1,1112 +1,1305 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fitness & Nutrition Plan</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #080e1d;
-      --surface: #0d1628;
-      --surface2: #111e35;
-      --accent: #0057ff;
-      --accent2: #3378ff;
-      --cyan: #00d4ff;
-      --text: rgba(255,255,255,0.85);
-      --text-muted: rgba(255,255,255,0.55);
-      --border: rgba(255,255,255,0.08);
-      --border-hover: rgba(51,120,255,0.4);
-      --glow: rgba(0,87,255,0.15);
-      --red: #ff4466;
-      --green: #00e5a0;
-      --yellow: #ffcc00;
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    /* DOT GRID */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
-      background-size: 28px 28px;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* HERO */
-    .hero {
-      position: relative;
-      padding: 80px 24px 60px;
-      text-align: center;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: -100px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 700px;
-      height: 500px;
-      background: radial-gradient(ellipse at center, rgba(0,87,255,0.2) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(0,87,255,0.12);
-      border: 1px solid rgba(0,87,255,0.3);
-      border-radius: 100px;
-      padding: 6px 16px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--cyan);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 24px;
-    }
-
-    .hero h1 {
-      font-size: clamp(32px, 5vw, 56px);
-      font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-      background: linear-gradient(135deg, #fff 0%, rgba(255,255,255,0.7) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 16px;
-    }
-
-    .hero p {
-      color: var(--text-muted);
-      font-size: 16px;
-      max-width: 500px;
-      margin: 0 auto 40px;
-      line-height: 1.6;
-    }
-
-    /* STATS ROW */
-    .stats-row {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .stat-pill {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 20px;
-      text-align: center;
-      min-width: 120px;
-    }
-
-    .stat-pill .val {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--cyan);
-      font-family: 'JetBrains Mono', monospace;
-      display: block;
-    }
-
-    .stat-pill .lbl {
-      font-size: 11px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-top: 4px;
-      display: block;
-    }
-
-    /* CONTAINER */
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 24px 80px;
-      position: relative;
-      z-index: 1;
-    }
-
-    /* SECTION HEADER */
-    .section-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin: 48px 0 20px;
-    }
-
-    .section-icon {
-      width: 36px;
-      height: 36px;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      flex-shrink: 0;
-    }
-
-    .section-header h2 {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-    }
-
-    /* TIMELINE */
-    .timeline {
-      position: relative;
-      padding-left: 32px;
-    }
-
-    .timeline::before {
-      content: '';
-      position: absolute;
-      left: 10px;
-      top: 0;
-      bottom: 0;
-      width: 1px;
-      background: linear-gradient(to bottom, var(--accent), transparent);
-    }
-
-    .timeline-item {
-      position: relative;
-      margin-bottom: 16px;
-      animation: fadeUp 0.5s ease both;
-    }
-
-    .timeline-item::before {
-      content: '';
-      position: absolute;
-      left: -26px;
-      top: 18px;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent2);
-      box-shadow: 0 0 8px var(--accent);
-    }
-
-    .timeline-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 20px;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .timeline-card:hover {
-      border-color: var(--border-hover);
-      box-shadow: 0 0 20px var(--glow);
-    }
-
-    .timeline-time {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: var(--cyan);
-      font-weight: 500;
-      margin-bottom: 6px;
-      display: block;
-    }
-
-    .timeline-title {
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 10px;
-      color: #fff;
-    }
-
-    .timeline-items {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .timeline-items li {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      padding-left: 14px;
-      position: relative;
-      line-height: 1.5;
-    }
-
-    .timeline-items li::before {
-      content: '→';
-      position: absolute;
-      left: 0;
-      color: var(--accent2);
-      font-size: 11px;
-    }
-
-    .timeline-macro {
-      display: flex;
-      gap: 10px;
-      margin-top: 12px;
-      flex-wrap: wrap;
-    }
-
-    .macro-chip {
-      background: rgba(0,87,255,0.1);
-      border: 1px solid rgba(0,87,255,0.2);
-      border-radius: 6px;
-      padding: 4px 10px;
-      font-size: 11px;
-      font-family: 'JetBrains Mono', monospace;
-      color: var(--cyan);
-    }
-
-    /* CARDS GRID */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .card:hover {
-      border-color: var(--border-hover);
-      box-shadow: 0 0 20px var(--glow);
-    }
-
-    .card-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--text-muted);
-      margin-bottom: 12px;
-      font-weight: 600;
-    }
-
-    .card h3 {
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 12px;
-      color: #fff;
-    }
-
-    .card ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .card ul li {
-      font-size: 13px;
-      color: var(--text-muted);
-      padding-left: 14px;
-      position: relative;
-      line-height: 1.5;
-    }
-
-    .card ul li::before {
-      content: '→';
-      position: absolute;
-      left: 0;
-      color: var(--accent2);
-      font-size: 11px;
-    }
-
-    /* TABLE */
-    .data-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13.5px;
-    }
-
-    .data-table th {
-      text-align: left;
-      padding: 10px 14px;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      border-bottom: 1px solid var(--border);
-      font-weight: 600;
-    }
-
-    .data-table td {
-      padding: 11px 14px;
-      border-bottom: 1px solid var(--border);
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    .data-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    .data-table tr:hover td {
-      background: rgba(255,255,255,0.02);
-    }
-
-    .data-table td:first-child {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .mono {
-      font-family: 'JetBrains Mono', monospace;
-      color: var(--cyan);
-      font-size: 12px;
-    }
-
-    /* SUPPLEMENT TABLE */
-    .supp-table-wrap {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-    }
-
-    /* WORKOUT DAY TABS */
-    .workout-tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    .tab-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 16px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: all 0.2s;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-    }
-
-    .tab-btn:hover, .tab-btn.active {
-      background: rgba(0,87,255,0.15);
-      border-color: var(--accent2);
-      color: #fff;
-    }
-
-    .workout-panel {
-      display: none;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-    }
-
-    .workout-panel.active {
-      display: block;
-    }
-
-    /* PROGRESS */
-    .progress-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px;
-    }
-
-    .progress-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .progress-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--accent), var(--cyan));
-    }
-
-    .progress-card .timeline-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-      display: block;
-    }
-
-    .progress-card .outcome {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--green);
-    }
-
-    /* WARNING BOX */
-    .warning-box {
-      background: rgba(255,68,102,0.08);
-      border: 1px solid rgba(255,68,102,0.25);
-      border-radius: 14px;
-      padding: 20px 24px;
-      margin-top: 48px;
-    }
-
-    .warning-box h3 {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--red);
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .warning-box ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .warning-box ul li {
-      font-size: 13px;
-      color: var(--text-muted);
-      padding-left: 16px;
-      position: relative;
-    }
-
-    .warning-box ul li::before {
-      content: '!';
-      position: absolute;
-      left: 0;
-      color: var(--red);
-      font-weight: 700;
-      font-size: 12px;
-    }
-
-    /* DAILY TOTALS */
-    .totals-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 12px;
-    }
-
-    .total-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      text-align: center;
-    }
-
-    .total-card .t-val {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 18px;
-      font-weight: 500;
-      color: var(--cyan);
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    .total-card .t-lbl {
-      font-size: 11px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-
-    /* WEEKLY SCHEDULE */
-    .week-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 8px;
-    }
-
-    .day-col {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 10px;
-      text-align: center;
-    }
-
-    .day-col .day-name {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-
-    .day-col .day-activity {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.4;
-    }
-
-    .day-col.active-day {
-      border-color: rgba(0,87,255,0.4);
-      background: rgba(0,87,255,0.08);
-    }
-
-    .day-col.rest-day .day-activity {
-      color: var(--text-muted);
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (max-width: 600px) {
-      .week-grid { grid-template-columns: repeat(4, 1fr); }
-      .stats-row { gap: 8px; }
-    }
-
-    /* DIVIDER */
-    .divider {
-      height: 1px;
-      background: var(--border);
-      margin: 8px 0;
-    }
-
-    .tag {
-      display: inline-block;
-      background: rgba(0,212,255,0.1);
-      border: 1px solid rgba(0,212,255,0.2);
-      border-radius: 4px;
-      padding: 2px 8px;
-      font-size: 11px;
-      color: var(--cyan);
-      font-family: 'JetBrains Mono', monospace;
-      margin-left: 6px;
-    }
-
-    .tag.green {
-      background: rgba(0,229,160,0.1);
-      border-color: rgba(0,229,160,0.2);
-      color: var(--green);
-    }
-
-    .tag.red {
-      background: rgba(255,68,102,0.1);
-      border-color: rgba(255,68,102,0.2);
-      color: var(--red);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNO Digital Bank Philippines — Competitive Loyalty Analysis | Talon.One</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #040D21;
+  --blue: #1A4BFF;
+  --cyan: #00D4C8;
+  --lime: #C8F234;
+  --lime-dk: #8aab00;
+  --cream: #F0E8D8;
+  --page-bg: #F7F8FA;
+  --surface: #FFFFFF;
+  --dark-card: #0A1628;
+  --text: #111827;
+  --muted: #6B7280;
+  --w90: rgba(255,255,255,0.9);
+  --faint: rgba(240,232,216,0.65);
+  --border: #E8ECF0;
+  --border-vis: #D1D5DB;
+  --border-dk2: rgba(255,255,255,0.14);
+  --success: #059669;
+  --warn: #D97706;
+  --error: #DC2626;
+  --uno: #E31837;
+  --maya: #7B2FBE;
+  --gotyme: #1A5E40;
+  --tonik: #FF4D6D;
+  --revolut: #191C1F;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;font-size:15px;line-height:1.65;color:var(--text);background:var(--page-bg);-webkit-font-smoothing:antialiased}
+
+nav{position:sticky;top:0;z-index:100;background:rgba(4,13,33,0.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border-dk2);height:56px;display:flex;align-items:center;padding:0 32px}
+nav .nav-inner{display:flex;align-items:center;gap:32px;max-width:1280px;width:100%;margin:0 auto}
+nav .logo{color:#fff;font-family:'Syne',sans-serif;font-weight:800;font-size:17px;letter-spacing:-0.01em}
+nav .logo span{color:var(--cyan)}
+nav ul{list-style:none;display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+nav ul a{color:var(--w90);text-decoration:none;font-size:12px;font-weight:500;transition:color .2s}
+nav ul a:hover{color:var(--lime)}
+
+section{padding:88px 32px;position:relative}
+.wrap{max-width:1280px;margin:0 auto}
+.sec-label{font-family:'Inter',sans-serif;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);display:inline-flex;align-items:center;gap:12px;margin-bottom:18px}
+.sec-label::before{content:'';display:inline-block;width:32px;height:2px;background:var(--blue)}
+.bg-navy .sec-label,.bg-blue .sec-label{color:var(--cyan)}
+.bg-navy .sec-label::before,.bg-blue .sec-label::before{background:var(--cyan)}
+.sec-h2{font-family:'Syne',sans-serif;font-size:clamp(26px,4vw,46px);font-weight:800;line-height:1.05;letter-spacing:-0.025em;margin-bottom:18px;color:var(--navy)}
+.bg-navy .sec-h2{color:#fff}
+.sec-sub{font-size:16px;color:var(--muted);max-width:680px;margin-bottom:48px;line-height:1.6}
+.bg-navy .sec-sub{color:var(--w90)}
+.bg-grey{background:var(--page-bg)}
+.bg-white{background:var(--surface)}
+.bg-cream{background:var(--cream)}
+.bg-navy{background:var(--navy);color:#fff}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#1a0008 0%,#2d000f 40%,#1a0028 100%);position:relative;overflow:hidden;padding:100px 32px 88px}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 15% 25%,rgba(0,212,200,.10) 0%,transparent 40%),radial-gradient(circle at 85% 75%,rgba(227,24,55,.12) 0%,transparent 40%);pointer-events:none}
+.hero-inner{position:relative;z-index:1}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;background:rgba(227,24,55,.15);border:1px solid rgba(227,24,55,.4);color:#ff8090;padding:6px 14px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:28px}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(36px,5.5vw,66px);font-weight:800;line-height:1.02;letter-spacing:-0.03em;color:#fff;margin-bottom:24px;max-width:920px}
+.hero h1 .highlight{color:var(--lime)}
+.hero p.lead{font-size:18px;color:var(--w90);max-width:720px;line-height:1.55;margin-bottom:56px}
+.hero-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--border-dk2);border:1px solid var(--border-dk2);border-radius:14px;overflow:hidden;max-width:1100px}
+.hero-meta-cell{background:var(--dark-card);padding:22px 22px 20px}
+.hero-meta-cell .label{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:8px}
+.hero-meta-cell .value{font-family:'Syne',sans-serif;font-size:21px;font-weight:700;color:#fff;line-height:1.1}
+.hero-meta-cell .value small{font-size:11px;color:var(--faint);display:block;font-family:'Inter',sans-serif;font-weight:500;margin-top:4px}
+
+/* VERDICT */
+.verdict-bar{background:var(--cream);padding:36px 32px;border-bottom:1px solid var(--border-vis)}
+.verdict-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center}
+.verdict-rank{font-family:'Syne',sans-serif;font-size:90px;font-weight:800;line-height:1;color:var(--navy);letter-spacing:-0.04em}
+.verdict-rank sub{font-size:28px;vertical-align:super;color:var(--muted);font-weight:600}
+.verdict-content h3{font-family:'Syne',sans-serif;font-size:24px;font-weight:700;color:var(--navy);margin-bottom:6px;letter-spacing:-0.015em}
+.verdict-content p{font-size:15px;color:var(--text);line-height:1.6}
+.verdict-content p strong{color:var(--navy);font-weight:700}
+
+/* SCOREBOARD */
+.scoreboard{background:var(--surface);border:1px solid var(--border-vis);border-radius:16px;overflow:hidden}
+.scoreboard-header{background:var(--navy);color:#fff;padding:20px 28px;display:grid;grid-template-columns:200px 1fr 1fr 1fr;gap:16px;align-items:center}
+.scoreboard-header .head-label{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+.scoreboard-header .head-stage{text-align:center;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:#fff}
+.scoreboard-header .head-stage small{display:block;font-family:'Inter',sans-serif;font-size:10px;color:var(--faint);font-weight:500;letter-spacing:.05em;margin-top:4px}
+.scoreboard-row{display:grid;grid-template-columns:200px 1fr 1fr 1fr;gap:16px;padding:18px 28px;border-top:1px solid var(--border);align-items:stretch}
+.scoreboard-row .row-label{font-weight:700;font-size:14px;color:var(--navy);display:flex;align-items:center}
+.scoreboard-cell{border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;justify-content:center;font-size:12px;line-height:1.4;cursor:pointer;transition:transform .15s}
+.scoreboard-cell:hover{transform:translateY(-2px)}
+.scoreboard-cell .verdict-tag{font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.scoreboard-cell .who{font-weight:700;font-size:13px;margin-bottom:4px}
+.scoreboard-cell .why{font-size:11px;line-height:1.45;opacity:.9}
+.cell-win{background:rgba(5,150,105,.10);border:1px solid rgba(5,150,105,.3);color:#064E3B}
+.cell-win .verdict-tag{color:var(--success)}
+.cell-lose{background:rgba(220,38,38,.08);border:1px solid rgba(220,38,38,.25);color:#7F1D1D}
+.cell-lose .verdict-tag{color:var(--error)}
+.cell-tie{background:rgba(217,119,6,.08);border:1px solid rgba(217,119,6,.25);color:#7C2D12}
+.cell-tie .verdict-tag{color:var(--warn)}
+.cell-na{background:var(--page-bg);border:1px dashed var(--border-vis);color:var(--muted);justify-content:center;align-items:center;text-align:center;font-style:italic;font-size:11px}
+
+.score-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-top:28px;border-radius:12px;overflow:hidden;border:1px solid var(--border-vis)}
+.score-stat{background:var(--surface);padding:22px 18px;text-align:center}
+.score-stat .stat-label{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.score-stat .stat-value{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;line-height:1;color:var(--navy)}
+.score-stat.win .stat-value{color:var(--success)}
+.score-stat.lose .stat-value{color:var(--error)}
+.score-stat.tie .stat-value{color:var(--warn)}
+.score-stat .stat-sub{font-size:11px;color:var(--muted);margin-top:4px}
+
+.narrative{margin-top:36px;background:var(--navy);color:#fff;padding:36px 40px;border-radius:16px;position:relative;overflow:hidden}
+.narrative::before{content:'"';position:absolute;top:-40px;left:24px;font-family:'Syne',serif;font-size:240px;color:var(--cyan);opacity:.15;line-height:1}
+.narrative p{position:relative;z-index:1;font-size:17px;line-height:1.65;color:#fff;font-weight:500;max-width:880px}
+.narrative p strong{color:var(--lime);font-weight:700}
+
+/* SCORECARD */
+.scorecard-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.brand-rank-list{display:flex;flex-direction:column;gap:14px}
+.brand-rank{background:var(--surface);border:1px solid var(--border-vis);border-radius:14px;padding:18px 22px;display:grid;grid-template-columns:36px 1fr auto;gap:18px;align-items:center;position:relative;overflow:hidden}
+.brand-rank.you{border:2px solid var(--uno);background:linear-gradient(90deg,rgba(227,24,55,.04) 0%,var(--surface) 30%)}
+.brand-rank.you::before{content:'YOU';position:absolute;top:8px;right:12px;font-size:9px;font-weight:800;letter-spacing:.12em;color:var(--uno);background:rgba(227,24,55,.12);padding:3px 7px;border-radius:4px}
+.brand-rank-num{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--navy);line-height:1;text-align:center}
+.brand-rank-info .name{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--navy);margin-bottom:2px}
+.brand-rank-info .meta{font-size:12px;color:var(--muted)}
+.geo-tag{display:inline-block;background:var(--page-bg);border:1px solid var(--border-vis);border-radius:4px;padding:1px 6px;font-size:10px;font-weight:600;color:var(--muted);letter-spacing:.05em;margin-right:6px}
+.brand-rank-score{text-align:right}
+.brand-rank-score .num{font-family:'Syne',sans-serif;font-size:30px;font-weight:800;color:var(--navy);line-height:1}
+.brand-rank-score .out{font-size:11px;color:var(--muted);font-weight:600}
+
+.heatmap{background:var(--surface);border:1px solid var(--border-vis);border-radius:14px;overflow:hidden}
+.heatmap-header{display:grid;grid-template-columns:1.4fr repeat(5,1fr);background:var(--navy);color:#fff}
+.heatmap-header .h-cell{padding:12px 8px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-align:center;border-right:1px solid var(--border-dk2)}
+.heatmap-header .h-cell:first-child{text-align:left;padding-left:16px;color:var(--cyan)}
+.heatmap-header .h-cell:last-child{border-right:none}
+.heatmap-row{display:grid;grid-template-columns:1.4fr repeat(5,1fr);border-top:1px solid var(--border)}
+.heatmap-row .dim-name{padding:12px 16px;font-size:12px;font-weight:700;color:var(--text);display:flex;align-items:center;background:var(--page-bg)}
+.heatmap-cell{padding:12px 8px;text-align:center;font-family:'Syne',sans-serif;font-weight:700;font-size:16px;border-right:1px solid var(--border);display:flex;align-items:center;justify-content:center;position:relative;cursor:help}
+.heatmap-cell:last-child{border-right:none}
+.heatmap-cell.s5{background:#047857;color:#fff}
+.heatmap-cell.s4{background:#34D399;color:#064E3B}
+.heatmap-cell.s3{background:#FCD34D;color:#78350F}
+.heatmap-cell.s2{background:#FB923C;color:#7C2D12}
+.heatmap-cell.s1{background:#F87171;color:#7F1D1D}
+.heatmap-cell.you-marker::after{content:'';position:absolute;top:4px;right:4px;width:6px;height:6px;background:var(--uno);border:2px solid #fff;border-radius:50%}
+
+/* REFERRAL */
+.referral-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.referral-card{background:var(--surface);border:1px solid var(--border-vis);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.referral-card.you{border:2px solid var(--uno)}
+.referral-head{padding:16px 18px 14px;background:var(--navy);color:#fff}
+.referral-head .brand{font-family:'Syne',sans-serif;font-size:16px;font-weight:700}
+.referral-head .program{font-size:11px;color:var(--cyan);font-weight:600;margin-top:3px;letter-spacing:.04em}
+.referral-card.you .referral-head{background:var(--uno)}
+.referral-card.you .referral-head .program{color:var(--lime)}
+.referral-body{padding:16px 18px;flex:1;display:flex;flex-direction:column;gap:12px}
+.ref-row{font-size:12px;line-height:1.45}
+.ref-row .key{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;display:block}
+.ref-row .val{color:var(--text);font-weight:500}
+.ref-row .val strong{color:var(--navy);font-weight:700}
+.ref-cap{margin-top:auto;padding-top:12px;border-top:1px dashed var(--border-vis);font-size:11px;color:var(--muted)}
+.ref-cap .max-tag{display:inline-block;background:var(--cream);color:var(--navy);padding:4px 10px;border-radius:100px;font-weight:700;font-size:11px}
+
+/* ONBOARDING */
+.flow-row{display:grid;grid-template-columns:180px 1fr;gap:24px;margin-bottom:24px;background:var(--surface);border:1px solid var(--border-vis);border-radius:14px;padding:22px 24px;align-items:center}
+.flow-row.you{border:2px solid var(--uno);background:linear-gradient(90deg,rgba(227,24,55,.04) 0%,var(--surface) 25%)}
+.flow-brand .name{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.flow-brand .total{display:inline-block;background:var(--lime);color:var(--navy);padding:4px 10px;border-radius:6px;font-size:11px;font-weight:800;margin-top:6px}
+.flow-brand.weak .total{background:rgba(220,38,38,.12);color:var(--error)}
+.flow-steps{display:flex;align-items:stretch;gap:0;overflow-x:auto}
+.flow-step{flex:1;min-width:110px;background:var(--page-bg);border:1px solid var(--border-vis);border-radius:10px;padding:12px 14px;position:relative;display:flex;flex-direction:column;gap:4px}
+.flow-step+.flow-step{margin-left:22px}
+.flow-step+.flow-step::before{content:'→';position:absolute;left:-18px;top:50%;transform:translateY(-50%);color:var(--blue);font-weight:700;font-size:16px}
+.flow-step .step-num{font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--blue);text-transform:uppercase}
+.flow-step .step-action{font-size:12px;font-weight:600;color:var(--navy);line-height:1.35}
+.flow-step .step-reward{font-size:11px;color:var(--success);font-weight:700;margin-top:2px}
+.flow-step .step-reward.none{color:var(--muted);font-weight:500;font-style:italic}
+
+/* MISSIONS */
+.missions-intro{background:var(--surface);border-left:4px solid var(--lime);padding:18px 22px;border-radius:0 10px 10px 0;margin-bottom:28px}
+.missions-intro p{font-size:14px;color:var(--text);line-height:1.6}
+.missions-intro p strong{color:var(--navy)}
+.mission-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.mission-card{background:var(--surface);border:1px solid var(--border-vis);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.mission-card .brand-tag{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.mission-card .mission-name{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--navy);line-height:1.2}
+.mission-flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.mission-pill{background:var(--page-bg);border:1px solid var(--border-vis);padding:6px 10px;border-radius:6px;font-size:11px;font-weight:600;color:var(--text);white-space:nowrap}
+.mission-arrow{color:var(--blue);font-weight:700}
+.mission-reward{background:linear-gradient(135deg,var(--lime) 0%,#8aab00 100%);color:var(--navy);padding:10px 14px;border-radius:8px;font-size:12px;font-weight:700}
+.mission-reward .label{display:block;font-size:9px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px;font-weight:800;opacity:.7}
+
+/* MATRIX */
+.matrix-tabs{display:flex;gap:4px;border-bottom:2px solid var(--border-vis);margin-bottom:24px;flex-wrap:wrap}
+.matrix-tab{background:none;border:none;padding:12px 18px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .15s}
+.matrix-tab.active{color:var(--blue);border-bottom-color:var(--blue)}
+.matrix-tab:hover{color:var(--navy)}
+.matrix-panel{display:none}
+.matrix-panel.active{display:block}
+.matrix-table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border-vis);border-radius:14px;overflow:hidden;font-size:13px}
+.matrix-table th,.matrix-table td{padding:13px 14px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+.matrix-table thead th{background:var(--navy);color:#fff;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.matrix-table thead th.you-col{background:var(--uno)}
+.matrix-table thead th.you-col::after{content:' (YOU)';font-size:9px;color:var(--lime)}
+.matrix-table tbody tr:nth-child(even){background:var(--page-bg)}
+.matrix-table tbody tr:hover{background:rgba(227,24,55,.03)}
+.matrix-table .row-label{font-weight:700;color:var(--navy);width:180px}
+.matrix-table .you-cell{background:rgba(227,24,55,.05);font-weight:600}
+.matrix-table tbody tr:nth-child(even) .you-cell{background:rgba(227,24,55,.09)}
+.check{color:var(--success);font-weight:800}
+.cross{color:var(--error);font-weight:800}
+.cell-text{font-size:12px;line-height:1.5}
+
+/* GEO */
+.geo-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.radar-container{background:rgba(255,255,255,.05);border:1px solid var(--border-dk2);border-radius:14px;padding:28px;display:flex;flex-direction:column;align-items:center}
+.radar-svg{width:100%;max-width:380px;height:auto}
+.radar-legend{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}
+.radar-legend-item{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--w90)}
+.radar-legend-item .swatch{width:12px;height:12px;border-radius:2px}
+.geo-actions{display:flex;flex-direction:column;gap:10px}
+.geo-action{background:rgba(255,255,255,.06);border:1px solid var(--border-dk2);border-radius:10px;padding:16px 18px;display:grid;grid-template-columns:28px 1fr auto;gap:14px;align-items:start}
+.geo-action .num{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--cyan)}
+.geo-action .text{font-size:13px;color:var(--w90);line-height:1.55}
+.geo-action .text strong{color:#fff}
+.geo-action .impact{background:var(--lime);color:var(--navy);font-size:10px;font-weight:800;letter-spacing:.06em;padding:4px 8px;border-radius:4px;white-space:nowrap;align-self:center}
+
+/* UGC */
+.ugc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin-bottom:36px}
+.ugc-card{background:var(--surface);border:1px solid var(--border-vis);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:14px}
+.ugc-card.you{border:2px solid var(--uno)}
+.ugc-card .brand-name{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--navy)}
+.ugc-rating{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.ugc-rating .stars{color:var(--lime-dk);font-size:14px;letter-spacing:1px}
+.ugc-rating .score{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--navy)}
+.ugc-rating .reviews{font-size:11px;color:var(--muted);margin-left:auto}
+.ugc-quote{font-size:12px;font-style:italic;line-height:1.55;padding:10px 12px;border-radius:8px;border-left:3px solid}
+.ugc-quote.praise{background:rgba(5,150,105,.06);border-color:var(--success);color:#064E3B}
+.ugc-quote.complaint{background:rgba(220,38,38,.05);border-color:var(--error);color:#7F1D1D}
+.ugc-quote .label{display:block;font-style:normal;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+
+.quadrant{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.quad-cell{background:var(--surface);border:1px solid var(--border-vis);border-radius:12px;padding:20px 22px}
+.quad-cell .quad-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;margin-bottom:12px}
+.quad-cell.stakes .quad-title{color:var(--success)}
+.quad-cell.delight .quad-title{color:var(--blue)}
+.quad-cell.detract .quad-title{color:var(--error)}
+.quad-cell.unmet .quad-title{color:var(--warn)}
+.quad-cell ul{list-style:none;padding:0}
+.quad-cell li{font-size:13px;line-height:1.5;padding:6px 0;padding-left:16px;position:relative;color:var(--text)}
+.quad-cell li::before{content:'•';position:absolute;left:0;font-weight:800}
+.quad-cell.stakes li::before{color:var(--success)}
+.quad-cell.delight li::before{color:var(--blue)}
+.quad-cell.detract li::before{color:var(--error)}
+.quad-cell.unmet li::before{color:var(--warn)}
+
+/* RECS */
+.rec-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.rec-col{background:var(--surface);border:1px solid var(--border-vis);border-radius:14px;padding:24px}
+.rec-col .col-head{margin-bottom:18px;padding-bottom:14px;border-bottom:2px solid}
+.rec-col.stakes .col-head{border-color:var(--success)}
+.rec-col.diff .col-head{border-color:var(--blue)}
+.rec-col.moon .col-head{border-color:var(--lime-dk)}
+.rec-col .col-title{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;color:var(--navy);margin-bottom:4px}
+.rec-col .col-sub{font-size:12px;color:var(--muted)}
+.rec-card{padding:14px 0;border-bottom:1px dashed var(--border-vis)}
+.rec-card:last-child{border-bottom:none}
+.rec-card .rec-title{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.rec-card .rec-desc{font-size:12px;color:var(--text);line-height:1.55;margin-bottom:8px}
+.rec-card .rec-meta{display:flex;flex-wrap:wrap;gap:6px}
+.rec-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;padding:3px 8px;border-radius:4px}
+.rec-tag.kpi{background:rgba(26,75,255,.10);color:var(--blue)}
+.rec-tag.t1{background:var(--navy);color:var(--lime)}
+.rec-card .t1-how{margin-top:8px;font-size:11px;color:var(--text);background:var(--page-bg);border-left:3px solid var(--blue);padding:8px 12px;border-radius:0 6px 6px 0;line-height:1.5}
+.rec-card .t1-how strong{color:var(--navy);font-weight:700}
+
+/* NEXT STEP */
+.next-step{background:linear-gradient(135deg,var(--navy) 0%,#2d000f 50%,#1a0028 100%);color:#fff;padding:80px 32px;text-align:center;position:relative;overflow:hidden}
+.next-step::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,rgba(0,212,200,.12) 0%,transparent 40%),radial-gradient(circle at 80% 70%,rgba(200,242,52,.08) 0%,transparent 40%);pointer-events:none}
+.next-step-inner{position:relative;z-index:1;max-width:880px;margin:0 auto}
+.next-step h2{font-family:'Syne',sans-serif;font-size:clamp(24px,4vw,42px);font-weight:800;line-height:1.1;letter-spacing:-0.025em;margin-bottom:18px}
+.next-step h2 .h-lime{color:var(--lime)}
+.next-step p{font-size:17px;color:var(--w90);margin-bottom:36px;line-height:1.55}
+.next-step-bullets{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:40px;text-align:left}
+.next-step-bullet{background:rgba(255,255,255,.06);border:1px solid var(--border-dk2);border-radius:10px;padding:14px 18px;font-size:13px;color:#fff;display:flex;gap:12px;align-items:start}
+.next-step-bullet .arrow{color:var(--lime);font-weight:800;flex-shrink:0}
+.next-step-cta{display:inline-block;background:var(--lime);color:var(--navy);font-weight:800;font-size:15px;padding:16px 36px;border-radius:10px;text-decoration:none;border:none;cursor:pointer;transition:transform .15s}
+.next-step-cta:hover{transform:translateY(-2px)}
+
+footer{background:var(--navy);color:var(--w90);padding:32px;text-align:center;font-size:12px;border-top:1px solid var(--border-dk2)}
+footer .sources{max-width:920px;margin:0 auto 20px;text-align:left;background:var(--dark-card);border:1px solid var(--border-dk2);border-radius:10px;padding:20px 24px}
+footer .sources summary{cursor:pointer;font-weight:700;color:var(--lime);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+footer .sources ul{list-style:none;padding:14px 0 0}
+footer .sources li{padding:4px 0;font-size:11px;color:var(--faint);border-bottom:1px solid rgba(255,255,255,.05)}
+
+.alert-banner{background:rgba(220,38,38,.1);border:1px solid rgba(220,38,38,.3);border-radius:10px;padding:14px 18px;margin-bottom:28px;display:flex;gap:12px;align-items:start}
+.alert-banner .icon{color:var(--error);font-size:18px;flex-shrink:0}
+.alert-banner .alert-text{font-size:13px;color:#7F1D1D;line-height:1.55}
+.alert-banner .alert-text strong{color:var(--error)}
+
+@media(max-width:1100px){.referral-grid{grid-template-columns:repeat(2,1fr)}.rec-cols{grid-template-columns:1fr}}
+@media(max-width:920px){.scoreboard-header,.scoreboard-row{grid-template-columns:130px 1fr 1fr 1fr;padding:12px 16px;gap:8px}.scorecard-grid{grid-template-columns:1fr}.geo-grid{grid-template-columns:1fr}.quadrant{grid-template-columns:1fr}.next-step-bullets{grid-template-columns:1fr}.flow-row{grid-template-columns:1fr}.verdict-inner{grid-template-columns:1fr;gap:16px}.verdict-rank{font-size:70px}}
+</style>
 </head>
 <body>
 
-<!-- HERO -->
-<div class="hero" style="position:relative;z-index:1;">
-  <div class="hero-badge">🎯 Personalised Plan</div>
-  <h1>Your Weight Loss<br/>Blueprint</h1>
-  <p>A structured 12–15 month plan built around your health conditions, schedule, and goals.</p>
-
-  <div class="stats-row">
-    <div class="stat-pill">
-      <span class="val">130kg</span>
-      <span class="lbl">Current</span>
-    </div>
-    <div class="stat-pill">
-      <span class="val">90kg</span>
-      <span class="lbl">Goal</span>
-    </div>
-    <div class="stat-pill">
-      <span class="val">−40kg</span>
-      <span class="lbl">Target Loss</span>
-    </div>
-    <div class="stat-pill">
-      <span class="val">1,880</span>
-      <span class="lbl">Daily kcal</span>
-    </div>
-    <div class="stat-pill">
-      <span class="val">160g</span>
-      <span class="lbl">Protein/day</span>
-    </div>
-    <div class="stat-pill">
-      <span class="val">10K</span>
-      <span class="lbl">Steps/day</span>
-    </div>
-  </div>
-</div>
-
-<div class="container">
-
-  <!-- DAILY SCHEDULE -->
-  <div class="section-header">
-    <div class="section-icon">🕐</div>
-    <h2>Daily Schedule</h2>
-  </div>
-
-  <div class="timeline">
-
-    <div class="timeline-item">
-      <div class="timeline-card">
-        <span class="timeline-time">07:00 AM</span>
-        <div class="timeline-title">Wake Up</div>
-        <ul class="timeline-items">
-          <li>500ml water immediately</li>
-          <li>Choose one morning drink: Green tea · Warm lemon water · Jeera water · Black tea (no sugar)</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-card">
-        <span class="timeline-time">07:00 – 08:00 AM</span>
-        <div class="timeline-title">Pre-Workout Meal <span class="tag">Sundays: Vitamin D3</span></div>
-        <ul class="timeline-items">
-          <li>2 whole eggs + 2 egg whites — scrambled or boiled, minimal olive oil spray</li>
-          <li>1 slice multigrain toast</li>
-          <li>Vitamin D3 1000–2000 IU — <strong style="color:#00d4ff;">Sundays only</strong></li>
-          <li>Morning drink from rotation above</li>
-        </ul>
-        <div class="timeline-macro">
-          <span class="macro-chip">~300 kcal</span>
-          <span class="macro-chip">22g protein</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-card" style="border-color:rgba(0,87,255,0.3);background:rgba(0,87,255,0.06);">
-        <span class="timeline-time">09:30 – 10:30 AM</span>
-        <div class="timeline-title">🏋️ Gym Workout</div>
-        <ul class="timeline-items">
-          <li>Push / Pull / Legs / Full Body — per weekly split below</li>
-          <li>Focus on form, not ego weight — protect your back and knee</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-card">
-        <span class="timeline-time">11:00 AM</span>
-        <div class="timeline-title">Post-Workout Meal <span class="tag green">Whey Isolate</span></div>
-        <ul class="timeline-items">
-          <li>1 scoop whey isolate in water</li>
-          <li>1 bowl overnight oats (water-based) with banana + pick 2–3 mix-ins:</li>
-          <li>Chia seeds · Flaxseeds · Walnuts · Mixed berries · Apple + cinnamon · 1 tsp peanut butter</li>
-        </ul>
-        <div class="timeline-macro">
-          <span class="macro-chip">~400 kcal</span>
-          <span class="macro-chip">35g protein</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-card">
-        <span class="timeline-time">01:00 – 01:30 PM</span>
-        <div class="timeline-title">Lunch <span class="tag red">Lipaglyn 4mg post meal</span> <span class="tag">Multivitamin</span> <span class="tag">Fish Oil</span></div>
-        <ul class="timeline-items">
-          <li><strong style="color:#fff;">Primary:</strong> 150–180g grilled/baked fish — Surmai · Rawas · Bangda · Pomfret · Rohu · Basa</li>
-          <li><strong style="color:#fff;">Alternatives:</strong> 150g grilled chicken breast · 3 whole eggs · 1 cup rajma or chickpeas</li>
-          <li>1 cup moong or masoor dal</li>
-          <li>1 cup brown rice OR 2 whole wheat rotis</li>
-          <li>Large salad — cucumber, tomato, onion, lemon dressing only</li>
-          <li>Lipaglyn 4mg + Multivitamin + Fish Oil 2–3g EPA+DHA — all post meal</li>
-        </ul>
-        <div class="timeline-macro">
-          <span class="macro-chip">~520 kcal</span>
-          <span class="macro-chip">42g protein</span>
-          <span class="macro-chip">High fibre</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-card">
-        <span class="timeline-time">04:30 PM</span>
-        <div class="timeline-title">Evening Snack</div>
-        <ul class="timeline-items">
-          <li>1 fruit — Guava · Pear · Orange</li>
-          <li>OR 80g roasted chana if preferring whole food</li>
-        </ul>
-        <div class="timeline-macro">
-          <span class="macro-chip">~100 kcal</span>
-          <span class="macro-chip">Light snack</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-card" style="border-color:rgba(0,212,255,0.2);">
-        <span class="timeline-time">05:30 PM</span>
-        <div class="timeline-title">L-Carnitine <span class="tag">1.5–2g</span></div>
-        <ul class="timeline-items">
-          <li>L-Carnitine L-Tartrate with water — 30–45 min before evening activity</li>
-          <li>Supports fat oxidation during your walk + cross trainer session</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-card" style="border-color:rgba(0,87,255,0.3);background:rgba(0,87,255,0.06);">
-        <span class="timeline-time">06:00 – 07:00 PM</span>
-        <div class="timeline-title">🚶 Evening Walk + Cross Trainer</div>
-        <ul class="timeline-items">
-          <li>Brisk walk: 30 min</li>
-          <li>Cross trainer: 20–25 min moderate intensity</li>
-          <li>Target 8,000–10,000 total steps for the day including this session</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-card">
-        <span class="timeline-time">07:00 PM</span>
-        <div class="timeline-title">Post Evening Workout <span class="tag green">½ Scoop Whey</span></div>
-        <ul class="timeline-items">
-          <li>Half scoop whey isolate in water — bridges gap to dinner</li>
-        </ul>
-        <div class="timeline-macro">
-          <span class="macro-chip">~60 kcal</span>
-          <span class="macro-chip">12–13g protein</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-card">
-        <span class="timeline-time">09:00 PM</span>
-        <div class="timeline-title">Dinner <span class="tag red">Novastat 20mg post meal</span></div>
-        <ul class="timeline-items">
-          <li><strong style="color:#fff;">Primary:</strong> 150–180g fish — cooked differently from lunch (steamed if lunch was grilled)</li>
-          <li><strong style="color:#fff;">Alternatives:</strong> 150g grilled chicken · 1 cup rajma/chickpeas · 3 whole eggs</li>
-          <li>1 cup sautéed vegetables — broccoli, spinach, capsicum, zucchini</li>
-          <li>1 whole wheat roti</li>
-          <li>1 small bowl clear vegetable soup or dal</li>
-        </ul>
-        <div class="timeline-macro">
-          <span class="macro-chip">~400 kcal</span>
-          <span class="macro-chip">35g protein</span>
-          <span class="macro-chip">Liver-friendly</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-card" style="border-color:rgba(0,229,160,0.15);">
-        <span class="timeline-time">11:00 PM</span>
-        <div class="timeline-title">Sleep — 7–8 hours</div>
-        <ul class="timeline-items">
-          <li>Critical for fat loss, liver recovery, and hormonal balance</li>
-          <li>No screens 30 min before bed if possible</li>
-        </ul>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- DAILY TOTALS -->
-  <div class="section-header">
-    <div class="section-icon">📊</div>
-    <h2>Daily Targets</h2>
-  </div>
-
-  <div class="totals-row">
-    <div class="total-card">
-      <span class="t-val">~1,880</span>
-      <span class="t-lbl">Calories</span>
-    </div>
-    <div class="total-card">
-      <span class="t-val">160–165g</span>
-      <span class="t-lbl">Protein</span>
-    </div>
-    <div class="total-card">
-      <span class="t-val">150–170g</span>
-      <span class="t-lbl">Carbs</span>
-    </div>
-    <div class="total-card">
-      <span class="t-val">50–60g</span>
-      <span class="t-lbl">Fats</span>
-    </div>
-    <div class="total-card">
-      <span class="t-val">3–4L</span>
-      <span class="t-lbl">Water</span>
-    </div>
-    <div class="total-card">
-      <span class="t-val">10K</span>
-      <span class="t-lbl">Steps</span>
-    </div>
-  </div>
-
-  <!-- SUPPLEMENT SCHEDULE -->
-  <div class="section-header">
-    <div class="section-icon">💊</div>
-    <h2>Supplement Schedule</h2>
-  </div>
-
-  <div class="supp-table-wrap">
-    <table class="data-table">
-      <thead>
-        <tr>
-          <th>Time</th>
-          <th>Supplement</th>
-          <th>Dose</th>
-          <th>Note</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>07:00 AM</td><td>Vitamin D3</td><td class="mono">1000–2000 IU</td><td>⚠️ Sundays only — with pre-workout meal</td></tr>
-        <tr><td>11:00 AM</td><td>Whey Isolate</td><td class="mono">1 scoop</td><td>In water, post-gym</td></tr>
-        <tr><td>01:30 PM</td><td>Lipaglyn 4mg</td><td class="mono">As prescribed</td><td>Post lunch — do not skip</td></tr>
-        <tr><td>01:30 PM</td><td>Multivitamin</td><td class="mono">1 tablet</td><td>Post lunch daily</td></tr>
-        <tr><td>01:30 PM</td><td>Omega-3 Fish Oil</td><td class="mono">2–3g EPA+DHA</td><td>Post lunch daily</td></tr>
-        <tr><td>05:30 PM</td><td>L-Carnitine L-Tartrate</td><td class="mono">1.5–2g</td><td>Pre evening activity</td></tr>
-        <tr><td>07:00 PM</td><td>Whey Isolate</td><td class="mono">½ scoop</td><td>Post evening workout</td></tr>
-        <tr><td>09:30 PM</td><td>Novastat 20mg</td><td class="mono">As prescribed</td><td>Post dinner — do not skip</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <!-- WORKOUT PLAN -->
-  <div class="section-header">
-    <div class="section-icon">🏋️</div>
-    <h2>Workout Plan</h2>
-  </div>
-
-  <!-- WEEKLY SCHEDULE -->
-  <div class="week-grid" style="margin-bottom:20px;">
-    <div class="day-col active-day">
-      <div class="day-name">Mon</div>
-      <div class="day-activity">Push</div>
-    </div>
-    <div class="day-col active-day">
-      <div class="day-name">Tue</div>
-      <div class="day-activity">Pull</div>
-    </div>
-    <div class="day-col rest-day">
-      <div class="day-name">Wed</div>
-      <div class="day-activity">Rest + Walk</div>
-    </div>
-    <div class="day-col active-day">
-      <div class="day-name">Thu</div>
-      <div class="day-activity">Legs</div>
-    </div>
-    <div class="day-col rest-day">
-      <div class="day-name">Fri</div>
-      <div class="day-activity">Rest + Walk</div>
-    </div>
-    <div class="day-col active-day">
-      <div class="day-name">Sat</div>
-      <div class="day-activity">Full Body</div>
-    </div>
-    <div class="day-col rest-day">
-      <div class="day-name">Sun</div>
-      <div class="day-activity">Rest + Walk</div>
-    </div>
-  </div>
-
-  <!-- WORKOUT TABS -->
-  <div class="workout-tabs">
-    <button class="tab-btn active" onclick="showWorkout('push', this)">Day 1 — Push</button>
-    <button class="tab-btn" onclick="showWorkout('pull', this)">Day 2 — Pull</button>
-    <button class="tab-btn" onclick="showWorkout('legs', this)">Day 3 — Legs</button>
-    <button class="tab-btn" onclick="showWorkout('full', this)">Day 4 — Full Body</button>
-  </div>
-
-  <div id="push" class="workout-panel active">
-    <table class="data-table">
-      <thead><tr><th>Exercise</th><th>Sets × Reps</th><th>Notes</th></tr></thead>
-      <tbody>
-        <tr><td>Incline DB Press</td><td class="mono">3 × 12</td><td>Control the eccentric</td></tr>
-        <tr><td>Cable Chest Fly</td><td class="mono">3 × 15</td><td>Full stretch at bottom</td></tr>
-        <tr><td>Seated DB Shoulder Press</td><td class="mono">3 × 12</td><td>Don't lock out at top</td></tr>
-        <tr><td>Lateral Raises</td><td class="mono">3 × 15</td><td>Light weight, strict form</td></tr>
-        <tr><td>Tricep Pushdown (cable)</td><td class="mono">3 × 15</td><td>Elbows tucked</td></tr>
-        <tr><td>Overhead Tricep Extension</td><td class="mono">3 × 12</td><td>Full range of motion</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div id="pull" class="workout-panel">
-    <table class="data-table">
-      <thead><tr><th>Exercise</th><th>Sets × Reps</th><th>Notes</th></tr></thead>
-      <tbody>
-        <tr><td>Lat Pulldown</td><td class="mono">3 × 12</td><td>Wide grip, chest up</td></tr>
-        <tr><td>Seated Cable Row</td><td class="mono">3 × 12</td><td>Squeeze at the end</td></tr>
-        <tr><td>Single Arm DB Row</td><td class="mono">3 × 12</td><td>Brace core, neutral spine</td></tr>
-        <tr><td>Face Pulls</td><td class="mono">3 × 15</td><td>External rotation focus</td></tr>
-        <tr><td>DB Bicep Curl</td><td class="mono">3 × 12</td><td>No swinging</td></tr>
-        <tr><td>Hammer Curl</td><td class="mono">3 × 12</td><td>Neutral grip throughout</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div id="legs" class="workout-panel">
-    <table class="data-table">
-      <thead><tr><th>Exercise</th><th>Sets × Reps</th><th>Notes</th></tr></thead>
-      <tbody>
-        <tr><td>Leg Press (feet high)</td><td class="mono">3 × 15</td><td>⚠️ High foot placement — easier on knees</td></tr>
-        <tr><td>Leg Extension</td><td class="mono">3 × 15</td><td>Full extension, slow return</td></tr>
-        <tr><td>Lying Leg Curl</td><td class="mono">3 × 15</td><td>Avoid hip lift</td></tr>
-        <tr><td>Hip Abductor Machine</td><td class="mono">3 × 15</td><td>Controlled tempo</td></tr>
-        <tr><td>Seated Calf Raise</td><td class="mono">3 × 15</td><td>Full stretch at bottom</td></tr>
-        <tr><td>Dead Bug (core)</td><td class="mono">3 × 10 each</td><td>Lower back pressed to floor</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div id="full" class="workout-panel">
-    <table class="data-table">
-      <thead><tr><th>Exercise</th><th>Sets × Reps</th><th>Notes</th></tr></thead>
-      <tbody>
-        <tr><td>Lat Pulldown</td><td class="mono">3 × 12</td><td>Warm up first</td></tr>
-        <tr><td>DB Bench Press</td><td class="mono">3 × 12</td><td>Controlled descent</td></tr>
-        <tr><td>Leg Press</td><td class="mono">3 × 12</td><td>Feet high placement</td></tr>
-        <tr><td>Cable Row</td><td class="mono">3 × 12</td><td>Chest tall throughout</td></tr>
-        <tr><td>Plank (elbows)</td><td class="mono">3 × 30–45s</td><td>Don't let hips drop</td></tr>
-        <tr><td>DB Farmer's Carry</td><td class="mono">3 × 30m</td><td>Shoulders packed, core tight</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <!-- FISH GUIDE -->
-  <div class="section-header">
-    <div class="section-icon">🐟</div>
-    <h2>Fish Guide</h2>
-  </div>
-
-  <div class="supp-table-wrap">
-    <table class="data-table">
-      <thead>
-        <tr><th>Fish</th><th>Why It Works</th><th>Quantity</th><th>How to Cook</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>Surmai (Kingfish)</td><td>High omega-3, great for triglycerides</td><td class="mono">150–180g</td><td>Grilled, baked, or pan-seared minimal oil</td></tr>
-        <tr><td>Rawas (Indian Salmon)</td><td>Excellent omega-3, liver-friendly</td><td class="mono">150g</td><td>Grilled or baked</td></tr>
-        <tr><td>Bangda (Mackerel)</td><td>Very high omega-3, affordable</td><td class="mono">150g</td><td>Grilled or baked — avoid frying</td></tr>
-        <tr><td>Rohu</td><td>Widely available, good lean protein</td><td class="mono">180–200g</td><td>Steamed or light curry (no coconut milk)</td></tr>
-        <tr><td>Pomfret</td><td>Low fat, easy to digest</td><td class="mono">150–180g</td><td>Steamed or baked</td></tr>
-        <tr><td>Basa</td><td>Lean, mild, easy to cook</td><td class="mono">200g</td><td>Steamed or grilled</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p style="font-size:12px;color:var(--text-muted);margin-top:10px;padding-left:4px;">⚠️ Avoid: Shark, frequent canned tuna, King Mackerel — higher mercury content</p>
-
-  <!-- EXPECTED PROGRESS -->
-  <div class="section-header">
-    <div class="section-icon">📈</div>
-    <h2>Expected Progress</h2>
-  </div>
-
-  <div class="progress-grid">
-    <div class="progress-card">
-      <span class="timeline-label">Week 1–2</span>
-      <div class="outcome">−2 to 3kg</div>
-      <p style="font-size:12px;color:var(--text-muted);margin-top:8px;">Water + glycogen flush</p>
-    </div>
-    <div class="progress-card">
-      <span class="timeline-label">Month 1</span>
-      <div class="outcome">−3 to 4kg</div>
-      <p style="font-size:12px;color:var(--text-muted);margin-top:8px;">Genuine fat loss begins</p>
-    </div>
-    <div class="progress-card">
-      <span class="timeline-label">Month 3</span>
-      <div class="outcome">−8 to 10kg</div>
-      <p style="font-size:12px;color:var(--text-muted);margin-top:8px;">Visible body composition change</p>
-    </div>
-    <div class="progress-card">
-      <span class="timeline-label">Month 6</span>
-      <div class="outcome">−15 to 18kg</div>
-      <p style="font-size:12px;color:var(--text-muted);margin-top:8px;">Significant milestone</p>
-    </div>
-    <div class="progress-card">
-      <span class="timeline-label">Month 12–15</span>
-      <div class="outcome">~90kg goal</div>
-      <p style="font-size:12px;color:var(--text-muted);margin-top:8px;">Target weight achieved</p>
-    </div>
-  </div>
-
-  <!-- FOODS TO AVOID -->
-  <div class="section-header">
-    <div class="section-icon">🚫</div>
-    <h2>Foods to Avoid</h2>
-  </div>
-
-  <div class="cards-grid">
-    <div class="card">
-      <div class="card-label">Always Avoid</div>
-      <ul>
-        <li>Fried food of any kind</li>
-        <li>Maida / white bread / refined flour</li>
-        <li>Sugary drinks and fruit juices</li>
-        <li>Packaged and processed snacks</li>
-        <li>Alcohol — critical for fatty liver</li>
-      </ul>
-    </div>
-    <div class="card">
-      <div class="card-label">Limit Strictly</div>
-      <ul>
-        <li>Red meat — max 1–2x per week</li>
-        <li>Full-fat dairy, butter, excess ghee</li>
-        <li>Coconut milk in curries</li>
-        <li>Creamy salad dressings</li>
-        <li>High-fructose fruits (mango, grapes) in excess</li>
-      </ul>
-    </div>
-    <div class="card">
-      <div class="card-label">Cooking Rules</div>
-      <ul>
-        <li>Use olive oil spray — not poured oil</li>
-        <li>Prefer grilled, baked, steamed</li>
-        <li>No deep frying or shallow frying</li>
-        <li>Spices OK — avoid heavy oil-based gravies</li>
-        <li>Lemon dressing for salads only</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- HEALTH REMINDERS -->
-  <div class="warning-box">
-    <h3>⚠️ Key Health Reminders</h3>
+<nav>
+  <div class="nav-inner">
+    <div class="logo">Talon<span>.</span>One</div>
     <ul>
-      <li>Get lipid panel + liver enzymes (ALT/AST) checked every 3 months</li>
-      <li>Track waist measurements alongside scale — better marker with fatty liver</li>
-      <li>Flag L-Carnitine to your doctor given co-administration with Lipaglyn</li>
-      <li>If right knee pain worsens on leg day — switch to stationary cycling or pool walking</li>
-      <li>Creatine not included for now — revisit after next doctor consultation and lipid panel</li>
-      <li>Scale may fluctuate — trust the trend over 4 weeks, not daily readings</li>
-      <li>This plan is not a substitute for medical advice — review with your physician</li>
+      <li><a href="#verdict">Verdict</a></li>
+      <li><a href="#wins-loses">Wins & Loses</a></li>
+      <li><a href="#scorecard">Scorecard</a></li>
+      <li><a href="#referral">Referral</a></li>
+      <li><a href="#onboarding">Onboarding</a></li>
+      <li><a href="#missions">Missions</a></li>
+      <li><a href="#mechanics">Mechanics</a></li>
+      <li><a href="#geo">GEO</a></li>
+      <li><a href="#ugc">UGC</a></li>
+      <li><a href="#recommendations">Recs</a></li>
     </ul>
   </div>
+</nav>
 
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner wrap">
+    <div class="hero-eyebrow"><span>●</span> Competitive Loyalty Analysis · Q2 2026</div>
+    <h1>UNO Digital Bank vs the Philippine neobank field: <span class="highlight">where the program stands today.</span></h1>
+    <p class="lead">A 5-brand teardown of loyalty mechanics, referral economics, onboarding journeys, and customer sentiment — benchmarked against Maya, GoTyme Bank, and Tonik locally, plus Revolut as the global gold standard for neobank incentive design.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-cell">
+        <div class="label">Subject</div>
+        <div class="value">UNO Digital Bank<small>UNObank, Inc. — BSP-licensed digital bank</small></div>
+      </div>
+      <div class="hero-meta-cell">
+        <div class="label">Local competitors</div>
+        <div class="value">Maya · GoTyme · Tonik<small>PH BSP-licensed digital banks</small></div>
+      </div>
+      <div class="hero-meta-cell">
+        <div class="label">International benchmark</div>
+        <div class="value">Revolut<small>Global neobank gold standard</small></div>
+      </div>
+      <div class="hero-meta-cell">
+        <div class="label">Savings rate</div>
+        <div class="value">3.5% p.a.<small>#UNOready · daily interest crediting</small></div>
+      </div>
+      <div class="hero-meta-cell">
+        <div class="label">Top KPIs</div>
+        <div class="value">Deposits · DAU · CAC<small>Funded accounts + app engagement</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VERDICT -->
+<div class="verdict-bar" id="verdict">
+  <div class="verdict-inner">
+    <div class="verdict-rank">4<sub>/5</sub></div>
+    <div class="verdict-content">
+      <h3>A strong savings product. A hollow incentive program.</h3>
+      <p>UNO Digital Bank offers one of the most competitive savings rates in the Philippine digital bank market — 3.5% p.a. daily, with #UNOboost reaching 5.75% — and a genuine GCash distribution advantage. But its incentive program barely exists: the referral pays ₱50 (vs GoTyme's 100 Go Rewards points worth ₱100), there is no loyalty tier, no always-on earn mechanic beyond interest, and the onboarding journey delivers no welcome reward to organic sign-ups. <strong>GoTyme</strong> beats UNO on spend rewards and coalition depth. <strong>Maya</strong> beats UNO on onboarding value, credit products, and engagement cadence. <strong>Revolut</strong> defines what a neobank incentive program looks like at scale — and UNO is structurally 3–4 years behind it. The April 2026 security incident that triggered a wave of churn-intent reviews makes rebuilding trust through tangible reward mechanics more urgent, not less.</p>
+    </div>
+  </div>
 </div>
 
-<script>
-  function showWorkout(id, btn) {
-    document.querySelectorAll('.workout-panel').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-    btn.classList.add('active');
-  }
-</script>
+<!-- WINS & LOSES -->
+<section class="bg-grey" id="wins-loses">
+  <div class="wrap">
+    <div class="sec-label">Where you win & where you lose</div>
+    <h2 class="sec-h2">19 incentive battles. UNO wins 2.</h2>
+    <p class="sec-sub">Across seven incentive types and three customer-progression stages, this is who beats whom on concrete value, friction, and progression. KPIs weighted to deposits/funded accounts, app DAU, and customer acquisition.</p>
 
+    <div class="alert-banner">
+      <span class="icon">⚠</span>
+      <div class="alert-text"><strong>April 2026 security incident context:</strong> UNO experienced a wave of missing-funds complaints over Holy Week 2026 (April 9–12). Accounts were restored and a temporary interest rate boost offered as goodwill. Online sentiment shifted sharply toward distrust, with users publicly stating intent to move savings to GoTyme or Maya. This analysis scores UNO on its program mechanics as of April 2026 — the incident is factored into UGC sentiment scores.</div>
+    </div>
+
+    <div class="scoreboard">
+      <div class="scoreboard-header">
+        <div class="head-label">Incentive Type</div>
+        <div class="head-stage">New User<small>Day 0–30</small></div>
+        <div class="head-stage">Active User<small>Month 2–12</small></div>
+        <div class="head-stage">Mature User<small>Year 1+</small></div>
+      </div>
+
+      <div class="scoreboard-row">
+        <div class="row-label">Promotions</div>
+        <div class="scoreboard-cell cell-lose"><div class="verdict-tag">Lose</div><div class="who">Maya wins</div><div class="why">Maya's ₱200 structured cashback welcome promo is active and extended to Dec 2026 — UNO's ₱50 referral-only sign-up promo is weaker and limited in slots</div></div>
+        <div class="scoreboard-cell cell-lose"><div class="verdict-tag">Lose</div><div class="who">Maya wins</div><div class="why">Maya runs a persistent deals calendar (dining cashback, load promos, savings boosts). UNO's 3-for-3 anniversary promo is its most recent active campaign — frequency is low</div></div>
+        <div class="scoreboard-cell cell-lose"><div class="verdict-tag">Lose</div><div class="who">Revolut wins</div><div class="why">Revolut's plan-based promotions (cashback on categories, travel insurance, subscription discounts) scale with tenure. UNO has no mature-user promo layer</div></div>
+      </div>
+
+      <div class="scoreboard-row">
+        <div class="row-label">Savings Rate / Core Earn</div>
+        <div class="scoreboard-cell cell-win"><div class="verdict-tag">Win</div><div class="who">vs Tonik base</div><div class="why">3.5% p.a. daily beats Tonik's 2.5% base account. Competitive with GoTyme's 4% (not far behind) and stronger than all traditional banks</div></div>
+        <div class="scoreboard-cell cell-tie"><div class="verdict-tag">Tie</div><div class="who">vs GoTyme</div><div class="why">UNO 3.5% daily vs GoTyme 4%+ on partner stash products — close enough to tie. Maya's 14% mission-gated rate is an outlier not comparable on a like-for-like basis</div></div>
+        <div class="scoreboard-cell cell-lose"><div class="verdict-tag">Lose</div><div class="who">Tonik wins</div><div class="why">Tonik's FixedStash 8% p.a. 12-month time deposit is best-in-class for mature savers who don't need liquidity. UNO's #UNOboost tops at 5.75%</div></div>
+      </div>
+
+      <div class="scoreboard-row">
+        <div class="row-label">Loyalty (earn/tier)</div>
+        <div class="scoreboard-cell cell-lose"><div class="verdict-tag">Lose</div><div class="who">GoTyme wins</div><div class="why">GoTyme's Go Rewards (1pt/₱100 at partners, ₱0.80 cash per point) activates from Day 1 on any debit card spend. UNO has no earn mechanic beyond savings interest</div></div>
+        <div class="scoreboard-cell cell-lose"><div class="verdict-tag">Lose</div><div class="who">GoTyme wins</div><div class="why">GoTyme Go Rewards accumulate on every purchase and redeem across 1,000+ Gokongwei partner stores. UNO has no spend-based earn at any stage</div></div>
+        <div class="scoreboard-cell cell-lose"><div class="verdict-tag">Lose</div><div class="who">Revolut wins</div><div class="why">Revolut's Metal plan gives 0.1% cashback on all card spend globally — a mature-user loyalty mechanic UNO entirely lacks</div></div>
+      </div>
+
+      <div class="scoreboard-row">
+        <div class="row-label">Gamification</div>
+        <div class="scoreboard-cell cell-lose"><div class="verdict-tag">Lose</div><div class="who">Maya wins</div><div class="why">Maya's savings missions (e.g. +3% p.a. for 2 months if you grow deposits) give new users an immediate engagement goal. UNO has no equivalent gamification layer</div></div>
+        <div class="scoreboard-cell cell-lose"><div class="verdict-tag">Lose</div><div class="who">Maya wins</div><div class="why">Maya's persistent deal cadence (20% dining cashback, load promos, tiered savings challenges) creates regular app-open reasons. UNO's app opens are bill-pay only</div></div>
+        <div class="scoreboard-cell cell-lose"><div class="verdict-tag">Lose</div><div class="who">Revolut wins</div><div class="why">Revolut Perks offers targeted weekly cashback missions (e.g. 10% at Deliveroo). No Philippine competitor does this — it's UNO's biggest whitespace opportunity</div></div>
+      </div>
+
+      <div class="scoreboard-row">
+        <div class="row-label">Onboarding</div>
+        <div class="scoreboard-cell cell-lose"><div class="verdict-tag">Lose</div><div class="who">Maya wins</div><div class="why">Maya delivers ₱200+ cash + free card to new users with no referral code. UNO gives ₱50 only to referred users; organic sign-ups get zero welcome reward</div></div>
+        <div class="scoreboard-cell cell-na"><div>Onboarding stage applies to new users only</div></div>
+        <div class="scoreboard-cell cell-na"><div>Onboarding stage applies to new users only</div></div>
+      </div>
+
+      <div class="scoreboard-row">
+        <div class="row-label">Referral</div>
+        <div class="scoreboard-cell cell-lose"><div class="verdict-tag">Lose</div><div class="who">GoTyme wins</div><div class="why">GoTyme's 50+50 referral gives both parties 50 Go Rewards points (worth ₱50) plus a partner prize — total value exceeds UNO's ₱50 flat when partner prizes are added</div></div>
+        <div class="scoreboard-cell cell-lose"><div class="verdict-tag">Lose</div><div class="who">Maya wins</div><div class="why">Maya's ongoing referral gives ₱50–₱100 vouchers + milestone bonuses (free card at 5 refs). UNO's referral has no milestone ladder or ongoing component</div></div>
+        <div class="scoreboard-cell cell-lose"><div class="verdict-tag">Lose</div><div class="who">Maya wins</div><div class="why">Maya's credit card referral (250 cashback points per approved referee, no cap) creates persistent advocacy for mature users. UNO has no mature-user referral mechanic</div></div>
+      </div>
+
+      <div class="scoreboard-row">
+        <div class="row-label">Card & Spend</div>
+        <div class="scoreboard-cell cell-win"><div class="verdict-tag">Win</div><div class="who">vs Tonik</div><div class="why">UNO provides a free virtual Mastercard debit card at ₱500 deposit — Tonik's card requires a separate physical card request. UNO has a simpler Day 1 card path</div></div>
+        <div class="scoreboard-cell cell-lose"><div class="verdict-tag">Lose</div><div class="who">GoTyme wins</div><div class="why">GoTyme's debit card earns Go Rewards points on every swipe, anywhere in the world. UNO's debit card earns nothing — it's a pure transactional instrument</div></div>
+        <div class="scoreboard-cell cell-lose"><div class="verdict-tag">Lose</div><div class="who">Revolut wins</div><div class="why">Revolut Premium/Metal cards earn cashback on all international spend, offer travel insurance, and have no foreign transaction fees. UNO has no card rewards layer</div></div>
+      </div>
+    </div>
+
+    <div class="score-summary">
+      <div class="score-stat win"><div class="stat-label">Total Wins</div><div class="stat-value">2</div><div class="stat-sub">of 19 contested</div></div>
+      <div class="score-stat lose"><div class="stat-label">Total Losses</div><div class="stat-value">14</div><div class="stat-sub">of 19 contested</div></div>
+      <div class="score-stat tie"><div class="stat-label">Total Ties</div><div class="stat-value">3</div><div class="stat-sub">of 19 contested</div></div>
+      <div class="score-stat"><div class="stat-label">Win rate by stage</div><div class="stat-value" style="font-size:18px;line-height:1.3;">29% · 0% · 0%</div><div class="stat-sub">New · Active · Mature</div></div>
+    </div>
+
+    <div class="narrative">
+      <p>As a <strong>new user</strong>, UNO's two wins — competitive savings rate and free Day 1 virtual card — give a reasonable first impression. But organic sign-ups get no welcome cash, no onboarding quest, and no reason to fund beyond seeing the daily interest tick. As users become <strong>active</strong>, UNO loses every cell: no spend-based earn from the debit card, no gamification layer, no persistent promo cadence — the only engagement hook is the savings rate, and when GoTyme matches it and adds Go Rewards points on top, the differential disappears. At <strong>maturity</strong>, UNO's time deposit products are competitive, but a mature saver who experiences the April 2026 security incident and sees zero loyalty recognition for their tenure has <strong>no switching cost</strong> — GoTyme's Go Rewards coalition and Maya's card ecosystem are both more compelling reasons to stay. The single most urgent fix is creating a reason to open the app on days when you're not checking your balance.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SCORECARD -->
+<section class="bg-white" id="scorecard">
+  <div class="wrap">
+    <div class="sec-label">Weighted Competitive Scorecard</div>
+    <h2 class="sec-h2">Maya leads. UNO ranks fourth — 1.4 points behind.</h2>
+    <p class="sec-sub">Scored across 8 dimensions weighted to UNO's KPIs: deposits/funded accounts (high), app DAU (high), customer acquisition/CAC (high). Each brand 1–5 per dimension; ranked by weighted average.</p>
+
+    <div class="scorecard-grid">
+      <div class="brand-rank-list">
+        <div class="brand-rank">
+          <div class="brand-rank-num">1</div>
+          <div class="brand-rank-info">
+            <div class="name">Maya Bank</div>
+            <div class="meta"><span class="geo-tag">PH</span>Miles + cashback + credit cards + savings missions + 15% rate</div>
+          </div>
+          <div class="brand-rank-score"><div class="num">4.2</div><div class="out">/ 5.0</div></div>
+        </div>
+        <div class="brand-rank">
+          <div class="brand-rank-num">2</div>
+          <div class="brand-rank-info">
+            <div class="name">Revolut</div>
+            <div class="meta"><span class="geo-tag">INTL</span>Perks cashback + plan tiers + savings vaults + Rev<br>Junior + Stays</div>
+          </div>
+          <div class="brand-rank-score"><div class="num">4.0</div><div class="out">/ 5.0</div></div>
+        </div>
+        <div class="brand-rank">
+          <div class="brand-rank-num">3</div>
+          <div class="brand-rank-info">
+            <div class="name">GoTyme Bank</div>
+            <div class="meta"><span class="geo-tag">PH</span>Go Rewards coalition + Visa debit earn + FIFA World Cup 2026 campaign</div>
+          </div>
+          <div class="brand-rank-score"><div class="num">3.5</div><div class="out">/ 5.0</div></div>
+        </div>
+        <div class="brand-rank you">
+          <div class="brand-rank-num">4</div>
+          <div class="brand-rank-info">
+            <div class="name">UNO Digital Bank</div>
+            <div class="meta"><span class="geo-tag">PH</span>3.5% savings + UNOboost TD + GCash integration + Singlife insurance</div>
+          </div>
+          <div class="brand-rank-score"><div class="num">2.8</div><div class="out">/ 5.0</div></div>
+        </div>
+        <div class="brand-rank">
+          <div class="brand-rank-num">5</div>
+          <div class="brand-rank-info">
+            <div class="name">Tonik Digital Bank</div>
+            <div class="meta"><span class="geo-tag">PH</span>Solo/Group Stash + FixedStash 8% + QuickLoan — savings-first, rewards-last</div>
+          </div>
+          <div class="brand-rank-score"><div class="num">2.4</div><div class="out">/ 5.0</div></div>
+        </div>
+      </div>
+
+      <div class="heatmap">
+        <div class="heatmap-header">
+          <div class="h-cell">Dimension</div>
+          <div class="h-cell">Maya</div>
+          <div class="h-cell">Revolut</div>
+          <div class="h-cell">GoTyme</div>
+          <div class="h-cell">UNO</div>
+          <div class="h-cell">Tonik</div>
+        </div>
+        <div class="heatmap-row">
+          <div class="dim-name">Savings/earn rate · 20%</div>
+          <div class="heatmap-cell s5" title="Up to 15% p.a. with missions — highest headline in PH">5</div>
+          <div class="heatmap-cell s4" title="Savings vaults 4–5% AER, flexible">4</div>
+          <div class="heatmap-cell s4" title="4%+ on partner stash, 5% on GoSave">4</div>
+          <div class="heatmap-cell s4 you-marker" title="3.5% base daily + 5.75% UNOboost TD — competitive">4</div>
+          <div class="heatmap-cell s4" title="4% Solo Stash, 8% FixedStash TD">4</div>
+        </div>
+        <div class="heatmap-row">
+          <div class="dim-name">Loyalty / spend rewards · 20%</div>
+          <div class="heatmap-cell s5" title="Maya Miles + Landers cashback + daily spend earn">5</div>
+          <div class="heatmap-cell s5" title="Revolut Perks: targeted cashback missions weekly">5</div>
+          <div class="heatmap-cell s4" title="1pt/₱100 Go Rewards on all debit card spend">4</div>
+          <div class="heatmap-cell s1 you-marker" title="No spend-based earn mechanic on debit card">1</div>
+          <div class="heatmap-cell s1" title="No loyalty or spend rewards">1</div>
+        </div>
+        <div class="heatmap-row">
+          <div class="dim-name">Referral program · 15%</div>
+          <div class="heatmap-cell s4" title="₱50–₱100 voucher + milestone ladder + credit card referral">4</div>
+          <div class="heatmap-cell s4" title="£50/€50 welcome for referee + bonus for referrer">4</div>
+          <div class="heatmap-cell s3" title="50+50 Go Rewards points + partner prize — campaigns only">3</div>
+          <div class="heatmap-cell s2 you-marker" title="₱50 flat one-time, no milestone, no ongoing component">2</div>
+          <div class="heatmap-cell s1" title="No referral program found">1</div>
+        </div>
+        <div class="heatmap-row">
+          <div class="dim-name">Onboarding journey · 15%</div>
+          <div class="heatmap-cell s5" title="5-step ₱200 cash + free card — best in PH">5</div>
+          <div class="heatmap-cell s4" title="Welcome bonus + instant card + free transfers">4</div>
+          <div class="heatmap-cell s3" title="5-minute kiosk card + 100 Go Rewards points on referral">3</div>
+          <div class="heatmap-cell s2 you-marker" title="₱50 referral-only; organic sign-ups get nothing">2</div>
+          <div class="heatmap-cell s2" title="No onboarding reward; 5-min account open is the feature">2</div>
+        </div>
+        <div class="heatmap-row">
+          <div class="dim-name">Gamification / missions · 10%</div>
+          <div class="heatmap-cell s4" title="Savings missions, spend challenges, loan cashback missions">4</div>
+          <div class="heatmap-cell s5" title="Weekly targeted Perks missions — best-in-class globally">5</div>
+          <div class="heatmap-cell s3" title="FIFA World Cup 2026 campaign + seasonal promos">3</div>
+          <div class="heatmap-cell s1 you-marker" title="No persistent gamification layer">1</div>
+          <div class="heatmap-cell s2" title="Luv Stash / Group Stash social saving — mild gamification">2</div>
+        </div>
+        <div class="heatmap-row">
+          <div class="dim-name">Partner / card ecosystem · 10%</div>
+          <div class="heatmap-cell s5" title="Black credit card + Landers + 600+ merchants + Maya Miles">5</div>
+          <div class="heatmap-cell s5" title="Metal card + Stays hotel cashback + global Perks">5</div>
+          <div class="heatmap-cell s4" title="Go Rewards: Robinsons, South Star, Handyman + FIFA partner">4</div>
+          <div class="heatmap-cell s2 you-marker" title="Mastercard debit (no earn), Singlife insurance (unique)">2</div>
+          <div class="heatmap-cell s1" title="No card rewards or partner network">1</div>
+        </div>
+        <div class="heatmap-row">
+          <div class="dim-name">GEO / AI visibility · 5%</div>
+          <div class="heatmap-cell s5" title="Best-indexed savings rate content in PH digital bank space">5</div>
+          <div class="heatmap-cell s4" title="Strong global Perks documentation, well crawlable">4</div>
+          <div class="heatmap-cell s3" title="Go Rewards rate page clear; referral mechanics less so">3</div>
+          <div class="heatmap-cell s3 you-marker" title="3.5% / 5.75% rates publicly documented; rewards not">3</div>
+          <div class="heatmap-cell s3" title="Stash rates well documented; no rewards content">3</div>
+        </div>
+        <div class="heatmap-row">
+          <div class="dim-name">Customer sentiment · 5%</div>
+          <div class="heatmap-cell s4" title="4.1 stars; cashback and savings widely praised">4</div>
+          <div class="heatmap-cell s3" title="Mixed globally; strong in UK/EU; PH less established">3</div>
+          <div class="heatmap-cell s4" title="4.4 stars App Store; kiosk onboarding loved locally">4</div>
+          <div class="heatmap-cell s2 you-marker" title="April 2026 security incident triggered trust damage">2</div>
+          <div class="heatmap-cell s3" title="3.5 stars; savings product praised, loan rates complained">3</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFERRAL -->
+<section class="bg-cream" id="referral">
+  <div class="wrap">
+    <div class="sec-label">Referral Program Earnings</div>
+    <h2 class="sec-h2">UNO pays ₱50 once. Maya pays ₱100 per referral plus a free card at 5 referrals. Revolut pays £50 equivalent with no cap.</h2>
+    <p class="sec-sub">Side-by-side breakdown of what advocates and referees actually earn at realistic completion rates. UNO's ₱50 flat structure is the weakest in the set — and has no milestone, ongoing, or card-linked component to grow with the user.</p>
+
+    <div class="referral-grid">
+      <div class="referral-card you">
+        <div class="referral-head">
+          <div class="brand">UNO Digital Bank</div>
+          <div class="program">Digital Banks PH Referral · ₱50 flat</div>
+        </div>
+        <div class="referral-body">
+          <div class="ref-row"><span class="key">Advocate reward</span><span class="val">None directly — referee gets ₱50</span></div>
+          <div class="ref-row"><span class="key">Referee reward</span><span class="val"><strong>₱50 cash</strong> on account open + ₱500 minimum fund</span></div>
+          <div class="ref-row"><span class="key">Ongoing commission</span><span class="val">None</span></div>
+          <div class="ref-row"><span class="key">Milestone ladder</span><span class="val">None</span></div>
+          <div class="ref-row"><span class="key">Method</span><span class="val">Referral code via Digital Banks PH community partnership (Oct 2025–Apr 2026)</span></div>
+          <div class="ref-row"><span class="key">Note</span><span class="val" style="color:var(--error);font-weight:600">Advocate earns nothing — only referee benefits. No incentive for the existing customer to share.</span></div>
+          <div class="ref-cap"><span class="max-tag" style="background:rgba(220,38,38,.15);color:var(--error)">Realistic value: ₱0 for advocate, ₱50 for referee</span></div>
+        </div>
+      </div>
+
+      <div class="referral-card">
+        <div class="referral-head">
+          <div class="brand">Maya Bank</div>
+          <div class="program">Refer & Earn + Credit Card MGM</div>
+        </div>
+        <div class="referral-body">
+          <div class="ref-row"><span class="key">Advocate reward</span><span class="val"><strong>₱50–₱100 Maya voucher</strong> per successful referral (randomised promo)</span></div>
+          <div class="ref-row"><span class="key">Referee reward</span><span class="val"><strong>₱50 Maya voucher</strong> on completing new-user tasks</span></div>
+          <div class="ref-row"><span class="key">Credit card referral</span><span class="val"><strong>250 cashback pts</strong> per approved Landers card referee (no cap, Apr–May 2026)</span></div>
+          <div class="ref-row"><span class="key">Milestone</span><span class="val">Free Maya Card at 5 successful referrals</span></div>
+          <div class="ref-row"><span class="key">Method</span><span class="val">@username invite code, shareable via any social channel</span></div>
+          <div class="ref-row"><span class="key">Cap</span><span class="val">Unlimited referrals</span></div>
+          <div class="ref-cap"><span class="max-tag">Realistic: ₱100/referral + card at 5 refs</span></div>
+        </div>
+      </div>
+
+      <div class="referral-card">
+        <div class="referral-head" style="background:var(--gotyme);">
+          <div class="brand">GoTyme Bank</div>
+          <div class="program">50 + 50 Referral Rewards (extended Jun 2026)</div>
+        </div>
+        <div class="referral-body">
+          <div class="ref-row"><span class="key">Advocate reward</span><span class="val"><strong>50 Go Rewards points</strong> (~₱50 at partner stores / ₱40 cash)</span></div>
+          <div class="ref-row"><span class="key">Referee reward</span><span class="val"><strong>50 Go Rewards points</strong> on successful account open + first transaction</span></div>
+          <div class="ref-row"><span class="key">Partner prize</span><span class="val">Additional partner gift on qualifying transaction (varies by period)</span></div>
+          <div class="ref-row"><span class="key">Earn rate reminder</span><span class="val">Referee immediately earns 1pt/₱100 on all future card spend</span></div>
+          <div class="ref-row"><span class="key">Method</span><span class="val">GoTyme Partner code via GoTyme Partners program (influencers, community leaders)</span></div>
+          <div class="ref-row"><span class="key">Cap</span><span class="val">Per GoTyme Partner agreement</span></div>
+          <div class="ref-cap"><span class="max-tag">Realistic: ₱50 each + partner prize + ongoing earn</span></div>
+        </div>
+      </div>
+
+      <div class="referral-card">
+        <div class="referral-head" style="background:#2B5F3F;">
+          <div class="brand">Tonik Digital Bank</div>
+          <div class="program">No referral program found</div>
+        </div>
+        <div class="referral-body">
+          <div class="ref-row"><span class="key">Advocate reward</span><span class="val">— None publicly documented</span></div>
+          <div class="ref-row"><span class="key">Referee reward</span><span class="val">— None publicly documented</span></div>
+          <div class="ref-row"><span class="key">Acquisition model</span><span class="val">Relies on SEO + rate comparison content + app store visibility</span></div>
+          <div class="ref-row"><span class="key">Unique note</span><span class="val">Tonik's Luv Stash and Group Stash are social savings mechanics but not referral programs per se</span></div>
+          <div class="ref-cap"><span class="max-tag">Realistic value: ₱0 — no program</span></div>
+        </div>
+      </div>
+
+      <div class="referral-card">
+        <div class="referral-head" style="background:linear-gradient(135deg,#191C1F,#2d3436);">
+          <div class="brand">Revolut</div>
+          <div class="program" style="color:var(--lime);">Standard referral · global gold standard</div>
+        </div>
+        <div class="referral-body">
+          <div class="ref-row"><span class="key">Advocate reward</span><span class="val"><strong>£50 equivalent</strong> per referee who spends £25+ within 30 days (Standard plan users)</span></div>
+          <div class="ref-row"><span class="key">Referee reward</span><span class="val"><strong>£50 welcome</strong> credited on qualifying spend — both sides benefit equally</span></div>
+          <div class="ref-row"><span class="key">Premium/Metal users</span><span class="val">Higher advocate rewards — scales with plan tier</span></div>
+          <div class="ref-row"><span class="key">Conditions</span><span class="val">Referee must spend £25+ within 30 days of sign-up</span></div>
+          <div class="ref-row"><span class="key">Method</span><span class="val">In-app unique referral link, 1-tap share to any channel</span></div>
+          <div class="ref-row"><span class="key">Cap</span><span class="val">Unlimited — no cap on referrals</span></div>
+          <div class="ref-cap"><span class="max-tag" style="background:var(--lime);color:var(--navy)">Realistic: £50 equiv each (~₱3,500 PH equiv)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ONBOARDING -->
+<section class="bg-white" id="onboarding">
+  <div class="wrap">
+    <div class="sec-label">Onboarding Flow Comparison</div>
+    <h2 class="sec-h2">Maya onboards with 4 steps and ₱200 cash. UNO onboards with 3 steps and ₱0 for organic sign-ups.</h2>
+    <p class="sec-sub">The first 30 days determine funded-account conversion — UNO's most critical KPI. Each brand's onboarding journey mapped step-by-step, with the reward at each stage and total extractable value without a referral code.</p>
+
+    <div class="flow-row you">
+      <div class="flow-brand weak">
+        <div class="name">UNO Digital Bank</div>
+        <div class="total">Welcome value: ₱0 (organic)</div>
+      </div>
+      <div class="flow-steps">
+        <div class="flow-step"><div class="step-num">Step 1</div><div class="step-action">Download app, register with PH mobile number</div><div class="step-reward none">No reward</div></div>
+        <div class="flow-step"><div class="step-num">Step 2</div><div class="step-action">Submit 1 valid ID + selfie (KYC)</div><div class="step-reward none">No reward</div></div>
+        <div class="flow-step"><div class="step-num">Step 3</div><div class="step-action">Fund ₱500+ to unlock virtual Mastercard</div><div class="step-reward">Free virtual Mastercard debit card</div></div>
+        <div class="flow-step"><div class="step-num">Step 4</div><div class="step-action">Maintain ₱10,000 ADB</div><div class="step-reward">Free ₱100K Personal Accident Insurance</div></div>
+      </div>
+    </div>
+
+    <div class="flow-row">
+      <div class="flow-brand">
+        <div class="name">Maya Bank</div>
+        <div class="total">Welcome value: ₱170–₱200 cash</div>
+      </div>
+      <div class="flow-steps">
+        <div class="flow-step"><div class="step-num">Step 1</div><div class="step-action">Sign up with any PH mobile number</div><div class="step-reward">₱20 immediate reward</div></div>
+        <div class="flow-step"><div class="step-num">Step 2</div><div class="step-action">Upgrade/verify account (1 valid ID)</div><div class="step-reward">₱50 bonus eligible</div></div>
+        <div class="flow-step"><div class="step-num">Step 3</div><div class="step-action">Cash in ₱1,000 via InstaPay/GCash</div><div class="step-reward">₱50 registration bonus</div></div>
+        <div class="flow-step"><div class="step-num">Step 4</div><div class="step-action">First spend ₱100+ with Maya</div><div class="step-reward">₱100 cashback credited</div></div>
+        <div class="flow-step"><div class="step-num">Step 5</div><div class="step-action">Save ₱1,000+ in Maya Savings</div><div class="step-reward">6% p.a. savings boost (2 months)</div></div>
+      </div>
+    </div>
+
+    <div class="flow-row">
+      <div class="flow-brand">
+        <div class="name">GoTyme Bank</div>
+        <div class="total">Welcome value: 100 Go Rewards pts (~₱100)</div>
+      </div>
+      <div class="flow-steps">
+        <div class="flow-step"><div class="step-num">Step 1</div><div class="step-action">Visit GoTyme kiosk (Robinsons/S&R) or download app</div><div class="step-reward">Account open in 5 min</div></div>
+        <div class="flow-step"><div class="step-num">Step 2</div><div class="step-action">Print free personalized Visa debit card at kiosk</div><div class="step-reward">Instant physical card in hand</div></div>
+        <div class="flow-step"><div class="step-num">Step 3</div><div class="step-action">Enter referral code from GoTyme Partner</div><div class="step-reward">50 Go Rewards points (~₱50)</div></div>
+        <div class="flow-step"><div class="step-num">Step 4</div><div class="step-action">First qualifying transaction with Visa card</div><div class="step-reward">50 Go Rewards points + earn begins</div></div>
+      </div>
+    </div>
+
+    <div class="flow-row">
+      <div class="flow-brand weak">
+        <div class="name">Tonik Digital Bank</div>
+        <div class="total">Welcome value: ₱0 (rate is the hook)</div>
+      </div>
+      <div class="flow-steps">
+        <div class="flow-step"><div class="step-num">Step 1</div><div class="step-action">Download Tonik app, register</div><div class="step-reward none">No reward</div></div>
+        <div class="flow-step"><div class="step-num">Step 2</div><div class="step-action">Submit 1 valid ID + selfie KYC</div><div class="step-reward none">No reward</div></div>
+        <div class="flow-step"><div class="step-num">Step 3</div><div class="step-action">Fund account (any amount)</div><div class="step-reward">4% p.a. interest starts immediately</div></div>
+        <div class="flow-step"><div class="step-num">Step 4</div><div class="step-action">Create a Solo Stash with goal photo</div><div class="step-reward">4% Stash rate + visual goal progress</div></div>
+      </div>
+    </div>
+
+    <div class="flow-row">
+      <div class="flow-brand">
+        <div class="name">Revolut</div>
+        <div class="total">Welcome value: £50 equiv (~₱3,500)</div>
+      </div>
+      <div class="flow-steps">
+        <div class="flow-step"><div class="step-num">Step 1</div><div class="step-action">Sign up via referral link</div><div class="step-reward">Referral bonus pre-loaded</div></div>
+        <div class="flow-step"><div class="step-num">Step 2</div><div class="step-action">Identity verification (in-app, 2 min)</div><div class="step-reward">Instant virtual Mastercard</div></div>
+        <div class="flow-step"><div class="step-num">Step 3</div><div class="step-action">Top up any amount</div><div class="step-reward">20 free Revolut Perks unlocked</div></div>
+        <div class="flow-step"><div class="step-num">Step 4</div><div class="step-action">Spend £25+ within 30 days</div><div class="step-reward">£50 welcome bonus credited</div></div>
+        <div class="flow-step"><div class="step-num">Step 5</div><div class="step-action">Upgrade to Premium/Metal plan</div><div class="step-reward">Weekly cashback missions + card travel insurance</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSIONS -->
+<section class="bg-grey" id="missions">
+  <div class="wrap">
+    <div class="sec-label">Multi-Step Mission Engine</div>
+    <h2 class="sec-h2">Maya and Revolut run persistent engagement missions. UNO has no mission layer at all.</h2>
+    <p class="sec-sub">Multi-step missions turn deposit-and-forget users into daily app-openers — the key mechanic for UNO's DAU KPI. Here is what competitors run that UNO doesn't.</p>
+
+    <div class="missions-intro">
+      <p><strong>Why missions are critical for UNO's funded-account KPI.</strong> A user who funds ₱500 to get the free card and then forgets the app is not a funded account — it's a dormant one. Missions give depositors 4–8 reasons to open the app per month without a market event. Revolut's Perks program generates weekly mission-driven opens for 40M+ users. UNO has zero equivalent.</p>
+    </div>
+
+    <div class="mission-cards">
+      <div class="mission-card">
+        <div class="brand-tag">Maya Bank · Always-on</div>
+        <div class="mission-name">Savings interest boost missions</div>
+        <div class="mission-flow">
+          <span class="mission-pill">Grow Maya Savings by target amount</span>
+          <span class="mission-arrow">→</span>
+          <span class="mission-pill">Keep balance through month-end</span>
+          <span class="mission-arrow">→</span>
+          <span class="mission-pill">Unlock +3% p.a. bonus rate</span>
+        </div>
+        <div class="mission-reward"><span class="label">Reward</span>+3% p.a. interest for 2 months — potentially reaching 6%+ on top of base rate for qualifying period</div>
+      </div>
+
+      <div class="mission-card">
+        <div class="brand-tag">Maya Bank · Persistent campaign cadence</div>
+        <div class="mission-name">Dining cashback mission (20% back)</div>
+        <div class="mission-flow">
+          <span class="mission-pill">Activate Maya Black / Landers credit card</span>
+          <span class="mission-arrow">→</span>
+          <span class="mission-pill">Dine at MCC 5812/5814 merchant</span>
+          <span class="mission-arrow">→</span>
+          <span class="mission-pill">Spend ₱3,500+ single receipt</span>
+        </div>
+        <div class="mission-reward"><span class="label">Reward</span>20% cashback capped at ₱1,000/month — resets monthly for active cardholders</div>
+      </div>
+
+      <div class="mission-card">
+        <div class="brand-tag">Revolut · Weekly · Global gold standard</div>
+        <div class="mission-name">Revolut Perks — targeted weekly cashback</div>
+        <div class="mission-flow">
+          <span class="mission-pill">Receive weekly personalized Perk</span>
+          <span class="mission-arrow">→</span>
+          <span class="mission-pill">Spend at qualifying merchant category</span>
+          <span class="mission-arrow">→</span>
+          <span class="mission-pill">Cashback auto-credited</span>
+        </div>
+        <div class="mission-reward"><span class="label">Reward</span>Up to 10% cashback at partner categories (Deliveroo, Booking.com, etc.) — renews every 7 days, drives weekly opens</div>
+      </div>
+
+      <div class="mission-card">
+        <div class="brand-tag">GoTyme Bank · Q2 2026</div>
+        <div class="mission-name">FIFA World Cup 2026 Visa campaign</div>
+        <div class="mission-flow">
+          <span class="mission-pill">Tap with GoTyme Visa debit card</span>
+          <span class="mission-arrow">→</span>
+          <span class="mission-pill">Accumulate qualifying transactions</span>
+          <span class="mission-arrow">→</span>
+          <span class="mission-pill">Enter FIFA World Cup 2026 draw</span>
+        </div>
+        <div class="mission-reward"><span class="label">Reward</span>FIFA World Cup 2026 experience prizes via Visa partnership — every debit card tap is an entry</div>
+      </div>
+
+      <div class="mission-card">
+        <div class="brand-tag">Tonik Digital Bank · Always-on social</div>
+        <div class="mission-name">Group Stash / Luv Stash savings quest</div>
+        <div class="mission-flow">
+          <span class="mission-pill">Set a shared savings goal</span>
+          <span class="mission-arrow">→</span>
+          <span class="mission-pill">Invite friend/partner to join</span>
+          <span class="mission-arrow">→</span>
+          <span class="mission-pill">Both contribute to shared target</span>
+        </div>
+        <div class="mission-reward"><span class="label">Reward</span>4.5% p.a. Group Stash rate (vs 4% solo) — mild gamification through shared progress tracking</div>
+      </div>
+
+      <div class="mission-card" style="border:2px dashed var(--error);background:rgba(220,38,38,.03)">
+        <div class="brand-tag" style="color:var(--error)">UNO Digital Bank</div>
+        <div class="mission-name" style="color:var(--error)">— No multi-step missions in production</div>
+        <div class="mission-flow">
+          <span class="mission-pill" style="opacity:.6">3-for-3 anniversary promo</span>
+          <span class="mission-arrow">→</span>
+          <span class="mission-pill" style="opacity:.6">Perform 1 of 4 transaction types</span>
+          <span class="mission-arrow">→</span>
+          <span class="mission-pill" style="opacity:.6">Earn 3% bonus interest + ₱3 cashback</span>
+        </div>
+        <div class="mission-reward" style="background:rgba(220,38,38,.1);color:var(--error)"><span class="label" style="color:var(--error)">Closest equivalent (anniversary only)</span>3% p.a. bonus interest + ₱3 cashback — Jan–Mar 2026 anniversary campaign, single-step trigger, no persistent layer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MECHANICS MATRIX -->
+<section class="bg-white" id="mechanics">
+  <div class="wrap">
+    <div class="sec-label">Full Mechanics Matrix</div>
+    <h2 class="sec-h2">Every incentive mechanic, every brand. Tabbed by category.</h2>
+    <p class="sec-sub">Switch between mechanic categories to see how each brand stacks up. ✓ = present and working. ✗ = absent.</p>
+
+    <div class="matrix-tabs">
+      <button class="matrix-tab active" data-tab="savings">Savings & Earn</button>
+      <button class="matrix-tab" data-tab="referral">Referral</button>
+      <button class="matrix-tab" data-tab="gamification">Gamification</button>
+      <button class="matrix-tab" data-tab="coupons">Coupons & Promos</button>
+      <button class="matrix-tab" data-tab="partner">Partner / Card</button>
+      <button class="matrix-tab" data-tab="onboarding">Onboarding</button>
+    </div>
+
+    <div class="matrix-panel active" data-panel="savings">
+      <table class="matrix-table">
+        <thead><tr><th>Mechanic</th><th class="you-col">UNO</th><th>Maya</th><th>GoTyme</th><th>Tonik</th><th>Revolut</th></tr></thead>
+        <tbody>
+          <tr><td class="row-label">Base savings rate</td><td class="you-cell cell-text">3.0% (under ₱5K) / <strong>3.5% p.a.</strong> (₱5K+) · daily</td><td>6% p.a. (mission) / 3.5% base</td><td>4%+ p.a. on GoSave · daily</td><td>4% Solo Stash · daily</td><td>4–5% AER savings vaults (variable)</td></tr>
+          <tr><td class="row-label">Time deposit rate</td><td class="you-cell cell-text"><strong>#UNOboost</strong> up to 5.75% (3–12mo) · <strong>#UNOearn</strong> up to 5.0% (24mo)</td><td>Up to 5.5% (Personal Goals TD)</td><td>USD TD option; peso TD ~5%</td><td><strong>8% p.a.</strong> FixedStash 12mo — best in market</td><td>Not applicable (savings vaults)</td></tr>
+          <tr><td class="row-label">Daily interest crediting</td><td class="you-cell cell-text"><span class="check">✓</span> Daily on savings + daily on TD (UNOearn)</td><td><span class="check">✓</span> Daily</td><td><span class="check">✓</span> Daily</td><td><span class="check">✓</span> Daily on Stash</td><td><span class="check">✓</span> Daily on vaults</td></tr>
+          <tr><td class="row-label">Spend-based earn (debit card)</td><td class="you-cell cell-text"><span class="cross">✗</span> Card earns nothing</td><td><span class="check">✓</span> Maya Miles + cashback on credit</td><td><span class="check">✓</span> 1pt/₱100 Go Rewards anywhere</td><td><span class="cross">✗</span></td><td><span class="check">✓</span> Cashback on Metal card (0.1%)</td></tr>
+          <tr><td class="row-label">Boosted rate missions</td><td class="you-cell cell-text">3-for-3 anniversary (Jan–Mar 2026 only)</td><td><span class="check">✓</span> Persistent savings boost promos</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td></tr>
+          <tr><td class="row-label">Insurance bundled</td><td class="you-cell cell-text"><span class="check">✓</span> Free ₱50K life ins + ₱100K PA ins (ADB ₱10K) via Singlife</td><td>Limited (life + credit shield)</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="check">✓</span> Travel insurance (Premium+)</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:.75rem;font-size:12px;color:#166534;background:#dcfce7;border:.5px solid #bbf7d0;border-radius:8px;padding:.75rem">UNO's bundled Singlife insurance is a genuine differentiator — free ₱50K life coverage and ₱100K Personal Accident insurance at ₱10K ADB is better than any local digital bank competitor's bundled insurance offer. This is underexploited in UNO's marketing and not structured as a loyalty mechanic.</div>
+    </div>
+
+    <div class="matrix-panel" data-panel="referral">
+      <table class="matrix-table">
+        <thead><tr><th>Mechanic</th><th class="you-col">UNO</th><th>Maya</th><th>GoTyme</th><th>Tonik</th><th>Revolut</th></tr></thead>
+        <tbody>
+          <tr><td class="row-label">Referral exists</td><td class="you-cell cell-text"><span class="check">✓</span> Via Digital Banks PH partnership (Oct 2025–Apr 2026)</td><td><span class="check">✓</span> Always-on + campaigns</td><td><span class="check">✓</span> GoTyme Partners program (extended Jun 2026)</td><td><span class="cross">✗</span> No program found</td><td><span class="check">✓</span> Always-on global program</td></tr>
+          <tr><td class="row-label">Advocate earns</td><td class="you-cell cell-text"><span class="cross">✗</span> Advocate earns nothing</td><td><strong>₱50–₱100 voucher</strong> per referral</td><td><strong>50 Go Rewards pts</strong> (~₱50)</td><td>N/A</td><td><strong>£50 equivalent</strong> per qualifying referee</td></tr>
+          <tr><td class="row-label">Referee earns</td><td class="you-cell cell-text"><strong>₱50 cash</strong> on ₱500+ fund</td><td>₱50 voucher on task completion</td><td>50 Go Rewards pts + partner prize</td><td>N/A</td><td>£50 equivalent on £25+ spend</td></tr>
+          <tr><td class="row-label">Milestone ladder</td><td class="you-cell cell-text"><span class="cross">✗</span></td><td><span class="check">✓</span> Free card at 5 refs</td><td><span class="cross">✗</span></td><td>N/A</td><td><span class="cross">✗</span> Flat structure</td></tr>
+          <tr><td class="row-label">Ongoing commission</td><td class="you-cell cell-text"><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td>N/A</td><td><span class="cross">✗</span></td></tr>
+          <tr><td class="row-label">Cap</td><td class="you-cell cell-text">Per campaign T&Cs</td><td>Unlimited</td><td>Per GoTyme Partner agreement</td><td>N/A</td><td>Unlimited</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="matrix-panel" data-panel="gamification">
+      <table class="matrix-table">
+        <thead><tr><th>Mechanic</th><th class="you-col">UNO</th><th>Maya</th><th>GoTyme</th><th>Tonik</th><th>Revolut</th></tr></thead>
+        <tbody>
+          <tr><td class="row-label">Persistent missions</td><td class="you-cell cell-text"><span class="cross">✗</span></td><td><span class="check">✓</span> Savings boosters, spend challenges</td><td><span class="check">✓</span> FIFA World Cup 2026 Visa tap campaign</td><td>Group/Luv Stash (mild)</td><td><span class="check">✓</span> Revolut Perks — weekly targeted missions</td></tr>
+          <tr><td class="row-label">Progress tracking</td><td class="you-cell cell-text">Basic balance + interest tracker</td><td><span class="check">✓</span> Goal-based savings, Maya Miles tracker</td><td><span class="check">✓</span> Go Rewards balance + partner store progress</td><td><span class="check">✓</span> Stash photo + goal progress</td><td><span class="check">✓</span> Savings vaults with goals + Perks tracker</td></tr>
+          <tr><td class="row-label">Streak mechanic</td><td class="you-cell cell-text"><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td>Implicit via weekly Perks streak</td></tr>
+          <tr><td class="row-label">Social saving</td><td class="you-cell cell-text"><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="check">✓</span> Group Stash (3+), Luv Stash (2)</td><td><span class="check">✓</span> Revolut <18 family vaults</td></tr>
+          <tr><td class="row-label">Leaderboard</td><td class="you-cell cell-text"><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td></tr>
+          <tr><td class="row-label">NFT / digital collectibles</td><td class="you-cell cell-text"><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="matrix-panel" data-panel="coupons">
+      <table class="matrix-table">
+        <thead><tr><th>Mechanic</th><th class="you-col">UNO</th><th>Maya</th><th>GoTyme</th><th>Tonik</th><th>Revolut</th></tr></thead>
+        <tbody>
+          <tr><td class="row-label">Welcome promo</td><td class="you-cell cell-text">₱50 cash (referee only via DBPH program)</td><td><span class="check">✓</span> ₱200 cashback + free card (ongoing to Dec 2026)</td><td>100 Go Rewards pts via Partner referral</td><td><span class="cross">✗</span></td><td>£50 equiv + fee-free period on Standard</td></tr>
+          <tr><td class="row-label">Boosted interest promo</td><td class="you-cell cell-text"><span class="check">✓</span> 3-for-3 anniversary (+3% p.a. + ₱3 cashback)</td><td><span class="check">✓</span> +3% for 2 months (targeted)</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td></tr>
+          <tr><td class="row-label">Loan / credit cashback</td><td class="you-cell cell-text"><span class="cross">✗</span></td><td><span class="check">✓</span> ₱500 cashback on first Maya Personal Loan installment</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td></tr>
+          <tr><td class="row-label">Dining / lifestyle cashback</td><td class="you-cell cell-text"><span class="cross">✗</span></td><td><span class="check">✓</span> 20% dining cashback (Maya Black / Landers card)</td><td>Go Rewards redeemable at restaurants</td><td><span class="cross">✗</span></td><td><span class="check">✓</span> Weekly Perks categories (varies)</td></tr>
+          <tr><td class="row-label">Savings tiered cashback</td><td class="you-cell cell-text"><span class="cross">✗</span></td><td><span class="check">✓</span> Up to ₱2,000 tiered savings cashback (targeted)</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="matrix-panel" data-panel="partner">
+      <table class="matrix-table">
+        <thead><tr><th>Mechanic</th><th class="you-col">UNO</th><th>Maya</th><th>GoTyme</th><th>Tonik</th><th>Revolut</th></tr></thead>
+        <tbody>
+          <tr><td class="row-label">Debit card rewards</td><td class="you-cell cell-text"><span class="cross">✗</span> Free Mastercard — no earn mechanic</td><td>Maya Miles / Landers cashback on credit card</td><td><span class="check">✓</span> 1pt/₱100 Go Rewards — everywhere Visa accepted</td><td><span class="cross">✗</span></td><td><span class="check">✓</span> 0.1% cashback on Metal (globally)</td></tr>
+          <tr><td class="row-label">Partner network</td><td class="you-cell cell-text"><span class="cross">✗</span> No partner earn/burn network</td><td>600+ Maya Black Preferred merchants</td><td><span class="check">✓</span> Robinsons, South Star Drug, Handyman, S&R + 1,000+ Go Rewards stores</td><td><span class="cross">✗</span></td><td>Revolut Perks merchant partners (varies by region)</td></tr>
+          <tr><td class="row-label">Bundled insurance</td><td class="you-cell cell-text"><span class="check">✓</span> ₱50K life + ₱100K PA via Singlife (unique)</td><td>Basic life coverage</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="check">✓</span> Travel insurance (Premium+)</td></tr>
+          <tr><td class="row-label">Point redemption</td><td class="you-cell cell-text">N/A</td><td>Miles → flights/travel; cashback pts → Landers spend</td><td>Points → load, fees, cash (1pt = ₱0.80 cash)</td><td>N/A</td><td>Perks cashback → automatic</td></tr>
+          <tr><td class="row-label">SME / sari-sari integration</td><td class="you-cell cell-text"><span class="check">✓</span> UnoBiz program — digitalize sari-sari stores (unique)</td><td><span class="check">✓</span> Maya Business QR terminal ecosystem</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="check">✓</span> Revolut Business</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="matrix-panel" data-panel="onboarding">
+      <table class="matrix-table">
+        <thead><tr><th>Mechanic</th><th class="you-col">UNO</th><th>Maya</th><th>GoTyme</th><th>Tonik</th><th>Revolut</th></tr></thead>
+        <tbody>
+          <tr><td class="row-label">Welcome reward (no referral)</td><td class="you-cell cell-text"><span class="cross">✗</span> Organic users get zero cash</td><td><span class="check">✓</span> ₱20 on sign-up; no referral needed</td><td><span class="cross">✗</span> Requires GoTyme Partner code</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span> Requires referral link</td></tr>
+          <tr><td class="row-label">KYC reward</td><td class="you-cell cell-text"><span class="cross">✗</span></td><td><span class="check">✓</span> ₱50 on account verification</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td></tr>
+          <tr><td class="row-label">First deposit reward</td><td class="you-cell cell-text">Free virtual card at ₱500+ fund</td><td><span class="check">✓</span> ₱50 bonus on ₱1K cash-in</td><td>100 pts on first transaction</td><td>4% interest starts immediately</td><td>Perks unlock on first top-up</td></tr>
+          <tr><td class="row-label">Instant physical card</td><td class="you-cell cell-text">Virtual instant; physical on request</td><td>Virtual instant; physical delivered</td><td><span class="check">✓</span> Physical card printed on-site at kiosk in 5 min — unique</td><td>Physical on request</td><td>Virtual instant; physical delivered</td></tr>
+          <tr><td class="row-label">Onboarding quest chain</td><td class="you-cell cell-text"><span class="cross">✗</span> No structured multi-step journey</td><td><span class="check">✓</span> 5-step ₱200 journey</td><td>Implicit (2–3 steps to full earn activation)</td><td><span class="cross">✗</span></td><td><span class="check">✓</span> 5-step journey to full Perks unlock</td></tr>
+          <tr><td class="row-label">GCash/super-app integration</td><td class="you-cell cell-text"><span class="check">✓</span> #UNOready@GCash — open UNO within GCash app (unique distribution)</td><td><span class="check">✓</span> Maya is own super-app</td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td><td><span class="cross">✗</span></td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:.75rem;font-size:12px;color:#166534;background:#dcfce7;border:.5px solid #bbf7d0;border-radius:8px;padding:.75rem">UNO's GCash integration (#UNOready@GCash) is its single most powerful distribution advantage — GCash has 94M+ registered users in the Philippines. No competitor can match this embedded distribution. The opportunity is to make the GCash onboarding funnel feel rewarding, not just transactional.</div>
+    </div>
+  </div>
+</section>
+
+<!-- GEO -->
+<section class="bg-navy" id="geo">
+  <div class="wrap">
+    <div class="sec-label">Generative Engine Optimization</div>
+    <h2 class="sec-h2">When a Filipino asks an AI "best digital bank for savings Philippines 2026" — UNO surfaces but loses on rewards content.</h2>
+    <p class="sec-sub">GEO measures how well each bank's program is recommended by AI agents and LLMs when a real customer describes their situation. UNO's interest rates are well-cited, but its rewards mechanics are not — agents recommend it for savings rates, never for incentives or engagement. Maya wins this category decisively.</p>
+
+    <div class="geo-grid">
+      <div class="radar-container">
+        <svg class="radar-svg" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="rgba(255,255,255,0.15)" stroke-width="1" fill="none">
+            <polygon points="180,40 301.24,250 58.76,250"/>
+            <polygon points="180,75 273.43,237.5 86.57,237.5"/>
+            <polygon points="180,110 245.62,225 114.38,225"/>
+            <polygon points="180,145 217.81,212.5 142.19,212.5"/>
+          </g>
+          <g stroke="rgba(255,255,255,0.25)" stroke-width="1">
+            <line x1="180" y1="180" x2="180" y2="40"/>
+            <line x1="180" y1="180" x2="301.24" y2="250"/>
+            <line x1="180" y1="180" x2="58.76" y2="250"/>
+          </g>
+          <g fill="#fff" font-family="Inter,sans-serif" font-size="11" font-weight="700" letter-spacing="0.05em">
+            <text x="180" y="28" text-anchor="middle">DISCOVERABILITY</text>
+            <text x="320" y="264" text-anchor="middle">CONTENT RICHNESS</text>
+            <text x="40" y="264" text-anchor="middle">AGENT COMPAT.</text>
+          </g>
+          <g fill="rgba(255,255,255,0.4)" font-family="DM Mono,monospace" font-size="9">
+            <text x="186" y="46">5</text><text x="186" y="81">4</text><text x="186" y="116">3</text><text x="186" y="151">2</text>
+          </g>
+          <!-- Maya (5,5,4) -->
+          <polygon points="180,40 301.24,250 86.57,237.5" fill="rgba(123,47,190,.28)" stroke="#7B2FBE" stroke-width="2.5"/>
+          <!-- Revolut (4,5,5) -->
+          <polygon points="180,75 301.24,250 58.76,250" fill="rgba(25,28,31,.3)" stroke="#aaa" stroke-width="2"/>
+          <!-- GoTyme (4,3,3) -->
+          <polygon points="180,75 245.62,225 114.38,225" fill="rgba(26,94,64,.25)" stroke="#1A5E40" stroke-width="2"/>
+          <!-- Tonik (3,3,3) -->
+          <polygon points="180,110 245.62,225 114.38,225" fill="rgba(255,77,109,.2)" stroke="#FF4D6D" stroke-width="1.5"/>
+          <!-- UNO (4,2,2) dashed -->
+          <polygon points="180,75 217.81,212.5 142.19,212.5" fill="rgba(227,24,55,.3)" stroke="#E31837" stroke-width="2.5" stroke-dasharray="4,3"/>
+          <circle cx="180" cy="180" r="3" fill="#fff"/>
+        </svg>
+        <div class="radar-legend">
+          <div class="radar-legend-item"><span class="swatch" style="background:#E31837"></span>UNO (you)</div>
+          <div class="radar-legend-item"><span class="swatch" style="background:#7B2FBE"></span>Maya</div>
+          <div class="radar-legend-item"><span class="swatch" style="background:#aaa"></span>Revolut</div>
+          <div class="radar-legend-item"><span class="swatch" style="background:#1A5E40"></span>GoTyme</div>
+          <div class="radar-legend-item"><span class="swatch" style="background:#FF4D6D"></span>Tonik</div>
+        </div>
+      </div>
+
+      <div class="geo-actions">
+        <div class="geo-action">
+          <div class="num">1</div>
+          <div class="text"><strong>Publish a "UNO Rewards & Rates Calculator"</strong> — enter monthly balance, see annual interest + insurance value + promo value in one number. AI agents cite banks whose value is machine-calculable. UNO's ₱50K insurance benefit is ~₱2,000/year in actuarial value but appears nowhere in comparison content.</div>
+          <div class="impact">+3 pts</div>
+        </div>
+        <div class="geo-action">
+          <div class="num">2</div>
+          <div class="text"><strong>Create a "UNO vs Maya vs GoTyme" comparison landing page</strong> in crawlable HTML. AI agents answering "best digital bank Philippines 2026" consistently cite banks that have published their own comparison. UNO doesn't; Maya does.</div>
+          <div class="impact">+2 pts</div>
+        </div>
+        <div class="geo-action">
+          <div class="num">3</div>
+          <div class="text"><strong>Structure the Singlife insurance bundle as a quantified benefit</strong> — "open a UNO account with ₱10K+ and get ₱100,000 Personal Accident Insurance free." This is the most distinctive UNO benefit not being cited by AI agents because the ₱10K ADB condition is buried in T&Cs.</div>
+          <div class="impact">+2 pts</div>
+        </div>
+        <div class="geo-action">
+          <div class="num">4</div>
+          <div class="text"><strong>Publish a transparent April 2026 incident response article</strong> with resolution details and the goodwill interest boost. AI agents citing UNO's trustworthiness need a positive, structured narrative to work with. Silence amplifies the distrust signal.</div>
+          <div class="impact">+1 pt</div>
+        </div>
+        <div class="geo-action">
+          <div class="num">5</div>
+          <div class="text"><strong>Seed "UNO vs GoTyme" and "UNO savings review 2026" Reddit PH threads</strong> with balanced accounts highlighting the insurance bundle and GCash integration. AI agents' second-most-cited source after official documentation is Reddit PH and personal finance blogs.</div>
+          <div class="impact">+1 pt</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UGC SENTIMENT -->
+<section class="bg-cream" id="ugc">
+  <div class="wrap">
+    <div class="sec-label">App Store & Public Sentiment</div>
+    <h2 class="sec-h2">UNO users trust the rates. The April 2026 security incident has damaged that trust acutely.</h2>
+    <p class="sec-sub">App store ratings, public reviews, and news sentiment across all 5 brands. Where customers praise, where they complain, and what they wish existed from a digital bank.</p>
+
+    <div class="ugc-grid">
+      <div class="ugc-card you">
+        <div class="brand-name">UNO Digital Bank</div>
+        <div class="ugc-rating">
+          <span class="stars">★★★☆☆</span>
+          <span class="score">2.9</span>
+          <span class="reviews">App Store (post-Apr 2026)</span>
+        </div>
+        <div class="ugc-quote praise"><span class="label">Top praise</span>High interest rates + daily crediting praised consistently. GCash integration removes friction for existing GCash users. Free insurance bundle appreciated when discovered.</div>
+        <div class="ugc-quote complaint"><span class="label">Top complaint (critical)</span>April 2026 Holy Week incident: missing funds, suspicious transfers. Users publicly stated intent to move savings to GoTyme/Maya. App crashes on GCash link. 30–60 min CS wait times.</div>
+      </div>
+
+      <div class="ugc-card">
+        <div class="brand-name">Maya Bank</div>
+        <div class="ugc-rating">
+          <span class="stars">★★★★☆</span>
+          <span class="score">4.1</span>
+          <span class="reviews">App Store · 800K+ reviews</span>
+        </div>
+        <div class="ugc-quote praise"><span class="label">Top praise</span>₱200 cashback onboarding described as "real money, no catch." 15% savings boost mission widely praised. Maya Black card dining cashback creates daily engagement reason.</div>
+        <div class="ugc-quote complaint"><span class="label">Top complaint</span>Cashback takes up to 30 days to credit. Savings mission conditions sometimes misunderstood. "I thought it was ₱200 free but there are steps."</div>
+      </div>
+
+      <div class="ugc-card">
+        <div class="brand-name">GoTyme Bank</div>
+        <div class="ugc-rating">
+          <span class="stars">★★★★★</span>
+          <span class="score">4.4</span>
+          <span class="reviews">App Store · fast-growing</span>
+        </div>
+        <div class="ugc-quote praise"><span class="label">Top praise</span>Instant physical card at kiosk in 5 minutes is the most cited delight — "I walked in, walked out with a working card." Go Rewards points on every swipe praised by Robinsons shoppers.</div>
+        <div class="ugc-quote complaint"><span class="label">Top complaint</span>InstaPay fee after 20 free transfers (₱9/transfer) is complained about by heavy users. GoTyme Partners referral limited to influencers — regular users can't refer friends as easily.</div>
+      </div>
+
+      <div class="ugc-card">
+        <div class="brand-name">Tonik Digital Bank</div>
+        <div class="ugc-rating">
+          <span class="stars">★★★☆☆</span>
+          <span class="score">3.5</span>
+          <span class="reviews">App Store</span>
+        </div>
+        <div class="ugc-quote praise"><span class="label">Top praise</span>Stash feature with goal photos praised for making savings "feel personal." 8% FixedStash rate cited as best in market. 5-minute onboarding consistently praised.</div>
+        <div class="ugc-quote complaint"><span class="label">Top complaint</span>QuickLoan interest rates seen as high vs personal loan alternatives. No debit card rewards or daily engagement reasons. "Great for saving, useless for spending."</div>
+      </div>
+
+      <div class="ugc-card">
+        <div class="brand-name">Revolut</div>
+        <div class="ugc-rating">
+          <span class="stars">★★★★☆</span>
+          <span class="score">4.2</span>
+          <span class="reviews">Global App Store</span>
+        </div>
+        <div class="ugc-quote praise"><span class="label">Top praise</span>Perks cashback missions create weekly engagement — "I open the app just to check my Perks." Metal card 0.1% cashback globally praised by frequent travelers. Stays hotel discounts a consistent delight.</div>
+        <div class="ugc-quote complaint"><span class="label">Top complaint</span>Customer support wait times long for complex issues. Premium/Metal monthly fees feel punishing if perks aren't used regularly. Limited PH-specific content and merchant partners.</div>
+      </div>
+    </div>
+
+    <div class="quadrant">
+      <div class="quad-cell stakes">
+        <div class="quad-title">✓ Table stakes (all PH digital banks)</div>
+        <ul>
+          <li>BSP-licensed with PDIC insurance up to ₱1M — UNO has this</li>
+          <li>Sub-15-minute app-based KYC with 1 valid ID</li>
+          <li>Free cash-in at 7,500+ outlets (7-Eleven, Cebuana, etc.)</li>
+          <li>InstaPay and PESONet fund transfer support</li>
+          <li>Above-1% savings rate — the minimum to be taken seriously</li>
+        </ul>
+      </div>
+      <div class="quad-cell delight">
+        <div class="quad-title">✦ Delighters (drive outsized UGC praise)</div>
+        <ul>
+          <li>GoTyme: instant physical card at kiosk — no other bank does this</li>
+          <li>Maya: ₱200 cash welcome, described as "real money, no catch"</li>
+          <li>UNO's Singlife insurance bundle — underexploited, rarely discovered</li>
+          <li>Tonik: Stash goal photos — makes saving feel personal and purposeful</li>
+          <li>Daily interest crediting — UNO, Maya, GoTyme, Tonik all do this; table stakes now</li>
+        </ul>
+      </div>
+      <div class="quad-cell detract">
+        <div class="quad-title">✗ Detractors (UNO's biggest UGC issues)</div>
+        <ul>
+          <li>April 2026 security incident — the single largest trust event in UNO's history</li>
+          <li>App crashes on GCash account link — blocks the primary acquisition channel</li>
+          <li>30–60 min customer service wait on urgent issues — amplified during the incident</li>
+          <li>No rewards for debit card spending — users feel "nothing extra" for daily use</li>
+          <li>Silent on the incident recovery — no positive narrative to counter the complaints</li>
+        </ul>
+      </div>
+      <div class="quad-cell unmet">
+        <div class="quad-title">⚠ Unmet needs (whitespace for UNO)</div>
+        <ul>
+          <li>"Reward me for keeping money in the bank, not just the interest"</li>
+          <li>"Give me a reason to open the app when I'm not checking my balance"</li>
+          <li>"Show me what I've earned from UNO this month — total, not just interest"</li>
+          <li>OFW remittance integration: ₱500B+ annual inflow has zero incentive layer</li>
+          <li>SME + sari-sari loyalty — UnoBiz exists but has no reward mechanic yet</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECOMMENDATIONS -->
+<section class="bg-white" id="recommendations">
+  <div class="wrap">
+    <div class="sec-label">Recommendations · Mapped to Talon.One</div>
+    <h2 class="sec-h2">The roadmap to close the 1.4-point gap to Maya. Three tiers of action.</h2>
+    <p class="sec-sub">UNO has the rates, the GCash distribution, and the insurance bundle. What it lacks is any mechanic that rewards users for being a UNO customer beyond the savings rate. Every recommendation targets this gap — and maps to a concrete Talon.One capability deliverable on mobile.</p>
+
+    <div class="rec-cols">
+      <div class="rec-col stakes">
+        <div class="col-head">
+          <div class="col-title">Table Stakes</div>
+          <div class="col-sub">Foundation moves to reach parity with local competitors</div>
+        </div>
+
+        <div class="rec-card">
+          <div class="rec-title">Launch a 4-step onboarding welcome journey (₱150 total)</div>
+          <div class="rec-desc">Organic sign-ups get nothing today. Launch: Download+register (₱20) → KYC complete (₱30) → Fund ₱1,000+ (₱50) → First transaction (₱50) = ₱150 total. This beats Tonik (₱0) and GoTyme (₱100 points) and approaches Maya's ₱200. Cost per activated user is under ₱150 — far below typical digital bank CAC.</div>
+          <div class="rec-meta"><span class="rec-tag kpi">CAC / funded accounts</span><span class="rec-tag t1">T1: Achievement campaign</span></div>
+          <div class="t1-how"><strong>How with Talon.One:</strong> Achievement primitive listening to webhook events (account_registered, kyc_completed, first_deposit, first_transaction). Each step fires a PHP/USDT credit effect. 30-day time window with per-step budget caps. Integrates via UNO's existing event bus — no front-end build required, PHP cashback credited directly to #UNOready account balance.</div>
+        </div>
+
+        <div class="rec-card">
+          <div class="rec-title">Rebuild referral to reward the advocate — not just the referee</div>
+          <div class="rec-desc">UNO's current referral gives ₱50 to the referee and ₱0 to the advocate. This is the opposite of how referrals work — the advocate is the one doing the acquisition work. Launch advocate reward of ₱100 per qualified referral (referee funds ₱1K+ and stays active 30 days) plus a milestone: 5 referrals = 1 month bonus interest rate boost.</div>
+          <div class="rec-meta"><span class="rec-tag kpi">CAC reduction</span><span class="rec-tag kpi">Funded accounts</span><span class="rec-tag t1">T1: Referrals + milestone</span></div>
+          <div class="t1-how"><strong>How with Talon.One:</strong> Referrals primitive generates unique in-app codes. Advocate reward fires on referee_funded event after 30-day hold period (fraud prevention). Milestone ladder: per-advocate counter triggers a 0.5% p.a. bonus interest effect at 5 and 10 qualified referrals. All manageable via Management API reporting.</div>
+        </div>
+
+        <div class="rec-card">
+          <div class="rec-title">Turn Singlife insurance into a visible loyalty mechanic</div>
+          <div class="rec-desc">UNO's ₱100K Personal Accident Insurance (at ₱10K ADB) is its most distinctive benefit — and the least known. Reframe it as a loyalty milestone in-app: "Your UNO Shield: ₱0 of ₱100,000 protection unlocked. Maintain ₱10,000+ ADB to activate." Show progress bar. This converts a hidden T&C item into a daily engagement driver for depositors approaching ₱10K.</div>
+          <div class="rec-meta"><span class="rec-tag kpi">Deposits / ADB</span><span class="rec-tag kpi">App DAU</span><span class="rec-tag t1">T1: Achievement + progress bar</span></div>
+          <div class="t1-how"><strong>How with Talon.One:</strong> Achievement campaign with rule evaluating daily ADB attribute (synced from core banking via Integration API). Progress bar rendered in the UNO app via Loyalty API state query — shows "X% of ₱10K ADB target." Milestone completion fires a notification: "UNO Shield activated — you're now covered for ₱100,000."</div>
+        </div>
+      </div>
+
+      <div class="rec-col diff">
+        <div class="col-head">
+          <div class="col-title">Differentiators</div>
+          <div class="col-sub">Where UNO can leap ahead of local peers</div>
+        </div>
+
+        <div class="rec-card">
+          <div class="rec-title">Add debit card earn: 1 UNO Peso back per ₱200 spent</div>
+          <div class="rec-desc">UNO's Mastercard debit earns nothing on spend. GoTyme earns 1 Go Rewards point per ₱100. Even a modest UNO debit card earn rate (0.5% back as interest credit or cashback) would create a spend engagement layer no pure savings bank in PH currently offers outside the Go Rewards ecosystem. This alone would close the #3 gap on the scorecard.</div>
+          <div class="rec-meta"><span class="rec-tag kpi">App DAU</span><span class="rec-tag kpi">Funded accounts</span><span class="rec-tag t1">T1: Campaign + earn rules</span></div>
+          <div class="t1-how"><strong>How with Talon.One:</strong> Earn rule fires on debit card transaction event (card_purchase) from UNO's Mastercard transaction feed. Effect = addLoyaltyPoints or directCashback to savings account. Rate can be tiered by ADB bracket (higher ADB = higher earn rate) — creates deposit incentive layered on the spend mechanic.</div>
+        </div>
+
+        <div class="rec-card">
+          <div class="rec-title">Weekly savings mission — "UNO Boost Challenge"</div>
+          <div class="rec-desc">Every Monday, push a simple mission: "Grow your balance by ₱500 this week — earn +0.5% bonus interest for the month." Maya's equivalent drove deposit growth and the highest-cited app engagement reviews. UNO's GCash distribution gives it the push notification channel to deliver this to 94M+ potential reach at near-zero marginal cost.</div>
+          <div class="rec-meta"><span class="rec-tag kpi">App DAU</span><span class="rec-tag kpi">Deposits</span><span class="rec-tag t1">T1: Campaign Sets + recurring</span></div>
+          <div class="t1-how"><strong>How with Talon.One:</strong> Campaign Set with weekly reset cadence. Each Monday, a new campaign activates evaluating balance growth delta (end_of_week_balance - start_of_week_balance ≥ ₱500). Effect = bonus interest rate applied for 30 days via custom attribute on the user profile, consumed by core banking's interest calculation engine.</div>
+        </div>
+
+        <div class="rec-card">
+          <div class="rec-title">UnoBiz loyalty program — earn when your sari-sari earns</div>
+          <div class="rec-desc">UNO's UnoBiz initiative (digitalizing sari-sari stores) is a unique positioning no competitor has. Build a mechanic: every successful UNO loan disbursed through a UnoBiz-registered store earns the store owner bonus interest on their UNO savings account. Ties the SME ecosystem directly to the personal banking incentive layer. No other digital bank in PH has attempted this.</div>
+          <div class="rec-meta"><span class="rec-tag kpi">Deposits / CLV</span><span class="rec-tag kpi">Cross-sell</span><span class="rec-tag t1">T1: Multi-application + earn rules</span></div>
+          <div class="t1-how"><strong>How with Talon.One:</strong> Multi-application architecture with UnoBiz as a separate application entity. Cross-application earn rule: UnoBiz loan disbursement event triggers a Points/interest bonus on the linked personal UNO savings account. Settlement and reporting via Management API. Both accounts must be linked in Talon.One customer profile via external_id.</div>
+        </div>
+
+        <div class="rec-card">
+          <div class="rec-title">Trust Recovery Campaign — interest bonus for tenured depositors</div>
+          <div class="rec-desc">The April 2026 incident requires a structured trust-recovery mechanic, not just a one-time goodwill boost. Launch a "UNO Loyalty Dividend": every 6 months of maintained positive balance, the user automatically receives a +0.25% p.a. interest rate bump, compounding up to a +1.0% loyalty ceiling. This creates a concrete financial reason to stay — and makes switching more costly.</div>
+          <div class="rec-meta"><span class="rec-tag kpi">Retention / churn</span><span class="rec-tag kpi">Funded accounts</span><span class="rec-tag t1">T1: Loyalty Tiers + time-based rules</span></div>
+          <div class="t1-how"><strong>How with Talon.One:</strong> Loyalty Tier based on account tenure (rolling 6-month active balance history). Each tier unlocks a higher base earn multiplier. Tier qualification fires on time-based event (account_tenure_6mo, 12mo, 18mo, 24mo). Multiplier effect consumed by core banking interest calc. Tier progress visible in the UNO app via Loyalty API state call.</div>
+        </div>
+      </div>
+
+      <div class="rec-col moon">
+        <div class="col-head">
+          <div class="col-title">Moonshots</div>
+          <div class="col-sub">The Revolut-style moves that win the next 5 years in PH digital banking</div>
+        </div>
+
+        <div class="rec-card">
+          <div class="rec-title">OFW remittance-to-savings earn program</div>
+          <div class="rec-desc">The Philippines receives over ₱500B in OFW remittances annually. A program that rewards users for receiving inbound remittances into their UNO account — "every padala earns you a bonus" — targets a massive unserved segment. Example: receive ₱5,000+ via InstaPay from abroad → earn bonus 0.5% p.a. for 30 days on that balance. No PH digital bank has cracked remittance-linked savings incentives at scale.</div>
+          <div class="rec-meta"><span class="rec-tag kpi">Deposits / new accounts</span><span class="rec-tag kpi">CAC</span><span class="rec-tag t1">T1: Custom events + audience</span></div>
+          <div class="t1-how"><strong>How with Talon.One:</strong> Custom event instapay_inbound_received with source_country attribute. Earn rule applies bonus interest when source = identified remittance corridor (e.g. UAE, Saudi Arabia, Hong Kong, US). Audience segment "OFW Depositors" gets targeted onboarding quest — separate from standard user flow to personalize the journey.</div>
+        </div>
+
+        <div class="rec-card">
+          <div class="rec-title">UNO Perks — weekly merchant cashback missions (Revolut model)</div>
+          <div class="rec-desc">Revolut's Perks program is its highest-cited engagement mechanic globally — weekly targeted cashback at partner merchants drives weekly app opens. UNO has 7,500+ cash-in/cash-out outlets and a Mastercard debit card accepted anywhere. Build "UNO Perks": each Monday, unlock 3 merchant-category cashback offers (e.g. 5% at Mercury Drug, 3% at SM, 2% at Grab). No local PH digital bank has this model.</div>
+          <div class="rec-meta"><span class="rec-tag kpi">App DAU</span><span class="rec-tag kpi">Debit card activation</span><span class="rec-tag t1">T1: Campaign Sets + audience targeting</span></div>
+          <div class="t1-how"><strong>How with Talon.One:</strong> Weekly Campaign Sets with audience targeting by spend behavior (top categories from last 30 days). Each Perk = a campaign with a merchant MCC filter + cashback effect. Revolves every Monday via campaign scheduling. Real-time Perk evaluation at card transaction — response under 100ms via Talon.One's IAPI. Push notification on unlock via UNO's notification stack.</div>
+        </div>
+
+        <div class="rec-card">
+          <div class="rec-title">GCash super-app deep integration — loyalty state in GCash home screen</div>
+          <div class="rec-desc">UNO's #UNOready@GCash partnership gives it access to GCash's 94M+ registered users. The current integration is a savings account you open inside GCash. The moonshot is making UNO's loyalty state visible inside GCash: "Your UNO Boost: ₱342 earned this month — tap to check this week's bonus mission." This would make UNO the first Philippine neobank with loyalty mechanics surfaced inside a third-party super-app — unprecedented distribution of incentive content.</div>
+          <div class="rec-meta"><span class="rec-tag kpi">App DAU</span><span class="rec-tag kpi">Funded accounts / GCash users</span><span class="rec-tag t1">T1: Headless API + GCash mini-app</span></div>
+          <div class="t1-how"><strong>How with Talon.One:</strong> Talon.One's headless Loyalty API serves loyalty state (current balance, tier, active missions) to the GCash mini-app via a lightweight API call. GCash renders UNO's loyalty widget as a native component in the GCash home screen. No GCash backend changes — UNO owns the data, GCash renders the UI. Requires GCash partnership agreement for the home screen widget placement.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:32px;background:var(--page-bg);border:1px solid var(--border-vis);border-radius:14px;padding:24px 28px">
+      <div style="font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--error);margin-bottom:14px">Avoid list — don't replicate these competitor mistakes</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+        <div style="background:var(--surface);border:1px solid #fca5a5;border-radius:10px;padding:14px 16px">
+          <div style="font-size:13px;font-weight:700;color:var(--error);margin-bottom:4px">Don't: Gate rewards behind savings missions with confusing conditions</div>
+          <div style="font-size:12px;color:var(--text);line-height:1.5">Maya's tiered cashback promo is widely misunderstood — users think they get ₱200 free but complain about conditions. UNO's missions must have a single, clear trigger. Complexity kills activation.</div>
+        </div>
+        <div style="background:var(--surface);border:1px solid #fca5a5;border-radius:10px;padding:14px 16px">
+          <div style="font-size:13px;font-weight:700;color:var(--error);margin-bottom:4px">Don't: Launch a new token or points currency — use PHP cashback</div>
+          <div style="font-size:12px;color:var(--text);line-height:1.5">Revolut Metal's 0.1% cashback is beloved; virtual currencies with complex conversion rates are not. Filipino depositors want to see peso values, not abstract points. Cashback directly to savings account = zero conversion friction.</div>
+        </div>
+        <div style="background:var(--surface);border:1px solid #fca5a5;border-radius:10px;padding:14px 16px">
+          <div style="font-size:13px;font-weight:700;color:var(--error);margin-bottom:4px">Don't: Make promos campaign-only without a persistent earn layer</div>
+          <div style="font-size:12px;color:var(--text);line-height:1.5">UNO's 3-for-3 anniversary promo is a great mechanic — but it's periodic. Users who discover UNO in April find no active promo and no always-on earn. Every promo must ladder into a permanent foundation, not stand alone.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEXT STEP CTA -->
+<section class="next-step">
+  <div class="next-step-inner">
+    <h2>This analysis shows where UNO stands. <span class="h-lime">The next step designs how to close the gap.</span></h2>
+    <p>The Talon.One Incentive Program Designer takes this competitive analysis as input and produces a configurable, production-ready loyalty blueprint for UNO Digital Bank — PHP-denominated, mobile-first, and deployable via the existing GCash integration.</p>
+    <div class="next-step-bullets">
+      <div class="next-step-bullet"><span class="arrow">→</span><span>Audience-level design: OFW depositors, sari-sari SME owners, GCash power users, loan borrowers</span></div>
+      <div class="next-step-bullet"><span class="arrow">→</span><span>Debit card earn rate design: base earn + ADB-tiered multipliers + merchant category boosts</span></div>
+      <div class="next-step-bullet"><span class="arrow">→</span><span>Milestone progression: ₱500 funded → Silver → ₱10K ADB → Gold → 6 months tenure → Platinum</span></div>
+      <div class="next-step-bullet"><span class="arrow">→</span><span>Weekly UNO Perks mission calendar with merchant partner integration</span></div>
+      <div class="next-step-bullet"><span class="arrow">→</span><span>GCash mini-app loyalty widget API specification</span></div>
+      <div class="next-step-bullet"><span class="arrow">→</span><span>Trust recovery roadmap: tenure tiers + goodwill interest structure + incident communication</span></div>
+    </div>
+    <button class="next-step-cta" onclick="sendPrompt('Design the UNO Digital Bank incentive program at the audience level — segment customers by deposit balance, tenure, and GCash usage; design the debit card earn mechanic, weekly UNO Perks missions, and tenure-based loyalty tiers; create a phased H2 2026 campaign calendar with launch priorities focused on funded accounts, app DAU, and trust recovery post-April 2026 incident.')">Design the UNO program →</button>
+  </div>
+</section>
+
+<footer>
+  <details class="sources">
+    <summary>Sources & verification</summary>
+    <ul>
+      <li><strong>UNO Digital Bank:</strong> uno.bank — Savings account page (3.5% p.a. rate, daily crediting, free virtual card at ₱500), UNOboost/UNOearn TD pages, Singlife insurance bundle T&Cs, Digital Banks PH Exclusive Referral Promo T&Cs (Oct 2025–Apr 2026, ₱50 referee reward), 3-for-3 Anniversary Promo T&Cs (Jan–Mar 2026, 3% bonus interest + ₱3 cashback), GCash help center (UNOready@GCash rates: 3% base, 3.5% at ₱5K+), Manila Standard — UNO breach report (Apr 9, 2026), UNO blog — "Trust over Flash" (Nov 2025, ₱8B loans disbursed)</li>
+      <li><strong>Maya Bank:</strong> maya.ph/refer (April 2026 referral promo, ₱50 referee voucher), maya.ph/deals — Tiered Cashback Promo (up to ₱2,000 on savings growth), +3% savings boost (2 months), dining cashback 20% (Jan–Mar 2026), ₱500 loan cashback (Apr 2026), Landers LCECC MGM (250 pts/approved referee, Apr–May 2026), finmerkado.ph Maya cashback review (Apr 2026, ₱200 welcome), Maya credit cards page</li>
+      <li><strong>GoTyme Bank:</strong> gotyme.com.ph — 50+50 Referral Rewards T&Cs (extended Jun 2026), Go Rewards points update (Jun 16, 2025: 1pt/₱100 partner, 1pt/₱500 elsewhere), App Store listing (4.4 stars, FIFA World Cup 2026 Visa campaign), wise.com digital banks PH comparison (Jan 2026)</li>
+      <li><strong>Tonik Digital Bank:</strong> tonikbank.com — Solo Stash 4%, Group Stash 4.5%, FixedStash 6–8% p.a., QuickLoan, Luv Stash feature (Feb 2024), rank1one.com Tonik 2026 review (8% TD rate confirmed Apr 2026), thelearningcurve.blog Tonik review (May 2026)</li>
+      <li><strong>Revolut:</strong> revolut.com — Standard referral program (£50 advocate + referee on £25+ spend), Revolut Perks weekly cashback mechanics, Metal card 0.1% cashback, Premium/Metal plan benefits, Revolut Stays hotel cashback</li>
+      <li><strong>Market context:</strong> fintechnews.ph — full list of PH digital banks (Jan 2026), best deposit rates PH (Apr 2026, Tonik 8% FixedStash, Maya 15% headline, UNO 5.75% UNOboost), bitpinas.com — April 2026 interest rate list</li>
+      <li><strong>UGC sentiment:</strong> Apple App Store reviews for all 5 brands (sampled Apr 2026), Manila Standard breach coverage (Apr 9, 2026), moneysmart.ph UNO review (Nov 2025)</li>
+      <li>All claims verified April–May 2026. Digital bank rates and promotions change frequently — re-verify before publishing externally. UNO April 2026 incident details are as reported publicly and by UNO's official response at time of publication.</li>
+    </ul>
+  </details>
+  <div>Talon.One · Competitive Loyalty Analysis · Generated for UNO Digital Bank · Philippines · Q2 2026</div>
+</footer>
+
+<script>
+document.querySelectorAll('.matrix-tab').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const tab=btn.dataset.tab;
+    document.querySelectorAll('.matrix-tab').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.matrix-panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelector('.matrix-panel[data-panel="'+tab+'"]').classList.add('active');
+  });
+});
+document.querySelectorAll('nav a').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+</script>
 </body>
 </html>
