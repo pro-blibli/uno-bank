@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fitness & Nutrition Plan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080e1d;
+      --surface: #0d1628;
+      --surface2: #111e35;
+      --accent: #0057ff;
+      --accent2: #3378ff;
+      --cyan: #00d4ff;
+      --text: rgba(255,255,255,0.85);
+      --text-muted: rgba(255,255,255,0.55);
+      --border: rgba(255,255,255,0.08);
+      --border-hover: rgba(51,120,255,0.4);
+      --glow: rgba(0,87,255,0.15);
+      --red: #ff4466;
+      --green: #00e5a0;
+      --yellow: #ffcc00;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* DOT GRID */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      padding: 80px 24px 60px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 500px;
+      background: radial-gradient(ellipse at center, rgba(0,87,255,0.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,87,255,0.12);
+      border: 1px solid rgba(0,87,255,0.3);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--cyan);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #fff 0%, rgba(255,255,255,0.7) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 16px;
+      max-width: 500px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+    }
+
+    /* STATS ROW */
+    .stats-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 20px;
+      text-align: center;
+      min-width: 120px;
+    }
+
+    .stat-pill .val {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--cyan);
+      font-family: 'JetBrains Mono', monospace;
+      display: block;
+    }
+
+    .stat-pill .lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* CONTAINER */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* SECTION HEADER */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 48px 0 20px;
+    }
+
+    .section-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .section-header h2 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    /* TIMELINE */
+    .timeline {
+      position: relative;
+      padding-left: 32px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 10px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 16px;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -26px;
+      top: 18px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent2);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .timeline-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .timeline-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 0 20px var(--glow);
+    }
+
+    .timeline-time {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--cyan);
+      font-weight: 500;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .timeline-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .timeline-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .timeline-items li {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      padding-left: 14px;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    .timeline-items li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent2);
+      font-size: 11px;
+    }
+
+    .timeline-macro {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .macro-chip {
+      background: rgba(0,87,255,0.1);
+      border: 1px solid rgba(0,87,255,0.2);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--cyan);
+    }
+
+    /* CARDS GRID */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 0 20px var(--glow);
+    }
+
+    .card-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    .card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card ul li {
+      font-size: 13px;
+      color: var(--text-muted);
+      padding-left: 14px;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    .card ul li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent2);
+      font-size: 11px;
+    }
+
+    /* TABLE */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    .data-table th {
+      text-align: left;
+      padding: 10px 14px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+    }
+
+    .data-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table tr:hover td {
+      background: rgba(255,255,255,0.02);
+    }
+
+    .data-table td:first-child {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--cyan);
+      font-size: 12px;
+    }
+
+    /* SUPPLEMENT TABLE */
+    .supp-table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    /* WORKOUT DAY TABS */
+    .workout-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .tab-btn:hover, .tab-btn.active {
+      background: rgba(0,87,255,0.15);
+      border-color: var(--accent2);
+      color: #fff;
+    }
+
+    .workout-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .workout-panel.active {
+      display: block;
+    }
+
+    /* PROGRESS */
+    .progress-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .progress-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--cyan));
+    }
+
+    .progress-card .timeline-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .progress-card .outcome {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    /* WARNING BOX */
+    .warning-box {
+      background: rgba(255,68,102,0.08);
+      border: 1px solid rgba(255,68,102,0.25);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-top: 48px;
+    }
+
+    .warning-box h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--red);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .warning-box ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .warning-box ul li {
+      font-size: 13px;
+      color: var(--text-muted);
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .warning-box ul li::before {
+      content: '!';
+      position: absolute;
+      left: 0;
+      color: var(--red);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    /* DAILY TOTALS */
+    .totals-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+    }
+
+    .total-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .total-card .t-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--cyan);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .total-card .t-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* WEEKLY SCHEDULE */
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+    }
+
+    .day-col {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .day-col .day-name {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .day-col .day-activity {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .day-col.active-day {
+      border-color: rgba(0,87,255,0.4);
+      background: rgba(0,87,255,0.08);
+    }
+
+    .day-col.rest-day .day-activity {
+      color: var(--text-muted);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .week-grid { grid-template-columns: repeat(4, 1fr); }
+      .stats-row { gap: 8px; }
+    }
+
+    /* DIVIDER */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 8px 0;
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(0,212,255,0.1);
+      border: 1px solid rgba(0,212,255,0.2);
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 11px;
+      color: var(--cyan);
+      font-family: 'JetBrains Mono', monospace;
+      margin-left: 6px;
+    }
+
+    .tag.green {
+      background: rgba(0,229,160,0.1);
+      border-color: rgba(0,229,160,0.2);
+      color: var(--green);
+    }
+
+    .tag.red {
+      background: rgba(255,68,102,0.1);
+      border-color: rgba(255,68,102,0.2);
+      color: var(--red);
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero" style="position:relative;z-index:1;">
+  <div class="hero-badge">🎯 Personalised Plan</div>
+  <h1>Your Weight Loss<br/>Blueprint</h1>
+  <p>A structured 12–15 month plan built around your health conditions, schedule, and goals.</p>
+
+  <div class="stats-row">
+    <div class="stat-pill">
+      <span class="val">130kg</span>
+      <span class="lbl">Current</span>
+    </div>
+    <div class="stat-pill">
+      <span class="val">90kg</span>
+      <span class="lbl">Goal</span>
+    </div>
+    <div class="stat-pill">
+      <span class="val">−40kg</span>
+      <span class="lbl">Target Loss</span>
+    </div>
+    <div class="stat-pill">
+      <span class="val">1,880</span>
+      <span class="lbl">Daily kcal</span>
+    </div>
+    <div class="stat-pill">
+      <span class="val">160g</span>
+      <span class="lbl">Protein/day</span>
+    </div>
+    <div class="stat-pill">
+      <span class="val">10K</span>
+      <span class="lbl">Steps/day</span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- DAILY SCHEDULE -->
+  <div class="section-header">
+    <div class="section-icon">🕐</div>
+    <h2>Daily Schedule</h2>
+  </div>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-card">
+        <span class="timeline-time">07:00 AM</span>
+        <div class="timeline-title">Wake Up</div>
+        <ul class="timeline-items">
+          <li>500ml water immediately</li>
+          <li>Choose one morning drink: Green tea · Warm lemon water · Jeera water · Black tea (no sugar)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-card">
+        <span class="timeline-time">07:00 – 08:00 AM</span>
+        <div class="timeline-title">Pre-Workout Meal <span class="tag">Sundays: Vitamin D3</span></div>
+        <ul class="timeline-items">
+          <li>2 whole eggs + 2 egg whites — scrambled or boiled, minimal olive oil spray</li>
+          <li>1 slice multigrain toast</li>
+          <li>Vitamin D3 1000–2000 IU — <strong style="color:#00d4ff;">Sundays only</strong></li>
+          <li>Morning drink from rotation above</li>
+        </ul>
+        <div class="timeline-macro">
+          <span class="macro-chip">~300 kcal</span>
+          <span class="macro-chip">22g protein</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-card" style="border-color:rgba(0,87,255,0.3);background:rgba(0,87,255,0.06);">
+        <span class="timeline-time">09:30 – 10:30 AM</span>
+        <div class="timeline-title">🏋️ Gym Workout</div>
+        <ul class="timeline-items">
+          <li>Push / Pull / Legs / Full Body — per weekly split below</li>
+          <li>Focus on form, not ego weight — protect your back and knee</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-card">
+        <span class="timeline-time">11:00 AM</span>
+        <div class="timeline-title">Post-Workout Meal <span class="tag green">Whey Isolate</span></div>
+        <ul class="timeline-items">
+          <li>1 scoop whey isolate in water</li>
+          <li>1 bowl overnight oats (water-based) with banana + pick 2–3 mix-ins:</li>
+          <li>Chia seeds · Flaxseeds · Walnuts · Mixed berries · Apple + cinnamon · 1 tsp peanut butter</li>
+        </ul>
+        <div class="timeline-macro">
+          <span class="macro-chip">~400 kcal</span>
+          <span class="macro-chip">35g protein</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-card">
+        <span class="timeline-time">01:00 – 01:30 PM</span>
+        <div class="timeline-title">Lunch <span class="tag red">Lipaglyn 4mg post meal</span> <span class="tag">Multivitamin</span> <span class="tag">Fish Oil</span></div>
+        <ul class="timeline-items">
+          <li><strong style="color:#fff;">Primary:</strong> 150–180g grilled/baked fish — Surmai · Rawas · Bangda · Pomfret · Rohu · Basa</li>
+          <li><strong style="color:#fff;">Alternatives:</strong> 150g grilled chicken breast · 3 whole eggs · 1 cup rajma or chickpeas</li>
+          <li>1 cup moong or masoor dal</li>
+          <li>1 cup brown rice OR 2 whole wheat rotis</li>
+          <li>Large salad — cucumber, tomato, onion, lemon dressing only</li>
+          <li>Lipaglyn 4mg + Multivitamin + Fish Oil 2–3g EPA+DHA — all post meal</li>
+        </ul>
+        <div class="timeline-macro">
+          <span class="macro-chip">~520 kcal</span>
+          <span class="macro-chip">42g protein</span>
+          <span class="macro-chip">High fibre</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-card">
+        <span class="timeline-time">04:30 PM</span>
+        <div class="timeline-title">Evening Snack</div>
+        <ul class="timeline-items">
+          <li>1 fruit — Guava · Pear · Orange</li>
+          <li>OR 80g roasted chana if preferring whole food</li>
+        </ul>
+        <div class="timeline-macro">
+          <span class="macro-chip">~100 kcal</span>
+          <span class="macro-chip">Light snack</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-card" style="border-color:rgba(0,212,255,0.2);">
+        <span class="timeline-time">05:30 PM</span>
+        <div class="timeline-title">L-Carnitine <span class="tag">1.5–2g</span></div>
+        <ul class="timeline-items">
+          <li>L-Carnitine L-Tartrate with water — 30–45 min before evening activity</li>
+          <li>Supports fat oxidation during your walk + cross trainer session</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-card" style="border-color:rgba(0,87,255,0.3);background:rgba(0,87,255,0.06);">
+        <span class="timeline-time">06:00 – 07:00 PM</span>
+        <div class="timeline-title">🚶 Evening Walk + Cross Trainer</div>
+        <ul class="timeline-items">
+          <li>Brisk walk: 30 min</li>
+          <li>Cross trainer: 20–25 min moderate intensity</li>
+          <li>Target 8,000–10,000 total steps for the day including this session</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-card">
+        <span class="timeline-time">07:00 PM</span>
+        <div class="timeline-title">Post Evening Workout <span class="tag green">½ Scoop Whey</span></div>
+        <ul class="timeline-items">
+          <li>Half scoop whey isolate in water — bridges gap to dinner</li>
+        </ul>
+        <div class="timeline-macro">
+          <span class="macro-chip">~60 kcal</span>
+          <span class="macro-chip">12–13g protein</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-card">
+        <span class="timeline-time">09:00 PM</span>
+        <div class="timeline-title">Dinner <span class="tag red">Novastat 20mg post meal</span></div>
+        <ul class="timeline-items">
+          <li><strong style="color:#fff;">Primary:</strong> 150–180g fish — cooked differently from lunch (steamed if lunch was grilled)</li>
+          <li><strong style="color:#fff;">Alternatives:</strong> 150g grilled chicken · 1 cup rajma/chickpeas · 3 whole eggs</li>
+          <li>1 cup sautéed vegetables — broccoli, spinach, capsicum, zucchini</li>
+          <li>1 whole wheat roti</li>
+          <li>1 small bowl clear vegetable soup or dal</li>
+        </ul>
+        <div class="timeline-macro">
+          <span class="macro-chip">~400 kcal</span>
+          <span class="macro-chip">35g protein</span>
+          <span class="macro-chip">Liver-friendly</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-card" style="border-color:rgba(0,229,160,0.15);">
+        <span class="timeline-time">11:00 PM</span>
+        <div class="timeline-title">Sleep — 7–8 hours</div>
+        <ul class="timeline-items">
+          <li>Critical for fat loss, liver recovery, and hormonal balance</li>
+          <li>No screens 30 min before bed if possible</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- DAILY TOTALS -->
+  <div class="section-header">
+    <div class="section-icon">📊</div>
+    <h2>Daily Targets</h2>
+  </div>
+
+  <div class="totals-row">
+    <div class="total-card">
+      <span class="t-val">~1,880</span>
+      <span class="t-lbl">Calories</span>
+    </div>
+    <div class="total-card">
+      <span class="t-val">160–165g</span>
+      <span class="t-lbl">Protein</span>
+    </div>
+    <div class="total-card">
+      <span class="t-val">150–170g</span>
+      <span class="t-lbl">Carbs</span>
+    </div>
+    <div class="total-card">
+      <span class="t-val">50–60g</span>
+      <span class="t-lbl">Fats</span>
+    </div>
+    <div class="total-card">
+      <span class="t-val">3–4L</span>
+      <span class="t-lbl">Water</span>
+    </div>
+    <div class="total-card">
+      <span class="t-val">10K</span>
+      <span class="t-lbl">Steps</span>
+    </div>
+  </div>
+
+  <!-- SUPPLEMENT SCHEDULE -->
+  <div class="section-header">
+    <div class="section-icon">💊</div>
+    <h2>Supplement Schedule</h2>
+  </div>
+
+  <div class="supp-table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>Supplement</th>
+          <th>Dose</th>
+          <th>Note</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>07:00 AM</td><td>Vitamin D3</td><td class="mono">1000–2000 IU</td><td>⚠️ Sundays only — with pre-workout meal</td></tr>
+        <tr><td>11:00 AM</td><td>Whey Isolate</td><td class="mono">1 scoop</td><td>In water, post-gym</td></tr>
+        <tr><td>01:30 PM</td><td>Lipaglyn 4mg</td><td class="mono">As prescribed</td><td>Post lunch — do not skip</td></tr>
+        <tr><td>01:30 PM</td><td>Multivitamin</td><td class="mono">1 tablet</td><td>Post lunch daily</td></tr>
+        <tr><td>01:30 PM</td><td>Omega-3 Fish Oil</td><td class="mono">2–3g EPA+DHA</td><td>Post lunch daily</td></tr>
+        <tr><td>05:30 PM</td><td>L-Carnitine L-Tartrate</td><td class="mono">1.5–2g</td><td>Pre evening activity</td></tr>
+        <tr><td>07:00 PM</td><td>Whey Isolate</td><td class="mono">½ scoop</td><td>Post evening workout</td></tr>
+        <tr><td>09:30 PM</td><td>Novastat 20mg</td><td class="mono">As prescribed</td><td>Post dinner — do not skip</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- WORKOUT PLAN -->
+  <div class="section-header">
+    <div class="section-icon">🏋️</div>
+    <h2>Workout Plan</h2>
+  </div>
+
+  <!-- WEEKLY SCHEDULE -->
+  <div class="week-grid" style="margin-bottom:20px;">
+    <div class="day-col active-day">
+      <div class="day-name">Mon</div>
+      <div class="day-activity">Push</div>
+    </div>
+    <div class="day-col active-day">
+      <div class="day-name">Tue</div>
+      <div class="day-activity">Pull</div>
+    </div>
+    <div class="day-col rest-day">
+      <div class="day-name">Wed</div>
+      <div class="day-activity">Rest + Walk</div>
+    </div>
+    <div class="day-col active-day">
+      <div class="day-name">Thu</div>
+      <div class="day-activity">Legs</div>
+    </div>
+    <div class="day-col rest-day">
+      <div class="day-name">Fri</div>
+      <div class="day-activity">Rest + Walk</div>
+    </div>
+    <div class="day-col active-day">
+      <div class="day-name">Sat</div>
+      <div class="day-activity">Full Body</div>
+    </div>
+    <div class="day-col rest-day">
+      <div class="day-name">Sun</div>
+      <div class="day-activity">Rest + Walk</div>
+    </div>
+  </div>
+
+  <!-- WORKOUT TABS -->
+  <div class="workout-tabs">
+    <button class="tab-btn active" onclick="showWorkout('push', this)">Day 1 — Push</button>
+    <button class="tab-btn" onclick="showWorkout('pull', this)">Day 2 — Pull</button>
+    <button class="tab-btn" onclick="showWorkout('legs', this)">Day 3 — Legs</button>
+    <button class="tab-btn" onclick="showWorkout('full', this)">Day 4 — Full Body</button>
+  </div>
+
+  <div id="push" class="workout-panel active">
+    <table class="data-table">
+      <thead><tr><th>Exercise</th><th>Sets × Reps</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Incline DB Press</td><td class="mono">3 × 12</td><td>Control the eccentric</td></tr>
+        <tr><td>Cable Chest Fly</td><td class="mono">3 × 15</td><td>Full stretch at bottom</td></tr>
+        <tr><td>Seated DB Shoulder Press</td><td class="mono">3 × 12</td><td>Don't lock out at top</td></tr>
+        <tr><td>Lateral Raises</td><td class="mono">3 × 15</td><td>Light weight, strict form</td></tr>
+        <tr><td>Tricep Pushdown (cable)</td><td class="mono">3 × 15</td><td>Elbows tucked</td></tr>
+        <tr><td>Overhead Tricep Extension</td><td class="mono">3 × 12</td><td>Full range of motion</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="pull" class="workout-panel">
+    <table class="data-table">
+      <thead><tr><th>Exercise</th><th>Sets × Reps</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Lat Pulldown</td><td class="mono">3 × 12</td><td>Wide grip, chest up</td></tr>
+        <tr><td>Seated Cable Row</td><td class="mono">3 × 12</td><td>Squeeze at the end</td></tr>
+        <tr><td>Single Arm DB Row</td><td class="mono">3 × 12</td><td>Brace core, neutral spine</td></tr>
+        <tr><td>Face Pulls</td><td class="mono">3 × 15</td><td>External rotation focus</td></tr>
+        <tr><td>DB Bicep Curl</td><td class="mono">3 × 12</td><td>No swinging</td></tr>
+        <tr><td>Hammer Curl</td><td class="mono">3 × 12</td><td>Neutral grip throughout</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="legs" class="workout-panel">
+    <table class="data-table">
+      <thead><tr><th>Exercise</th><th>Sets × Reps</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Leg Press (feet high)</td><td class="mono">3 × 15</td><td>⚠️ High foot placement — easier on knees</td></tr>
+        <tr><td>Leg Extension</td><td class="mono">3 × 15</td><td>Full extension, slow return</td></tr>
+        <tr><td>Lying Leg Curl</td><td class="mono">3 × 15</td><td>Avoid hip lift</td></tr>
+        <tr><td>Hip Abductor Machine</td><td class="mono">3 × 15</td><td>Controlled tempo</td></tr>
+        <tr><td>Seated Calf Raise</td><td class="mono">3 × 15</td><td>Full stretch at bottom</td></tr>
+        <tr><td>Dead Bug (core)</td><td class="mono">3 × 10 each</td><td>Lower back pressed to floor</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="full" class="workout-panel">
+    <table class="data-table">
+      <thead><tr><th>Exercise</th><th>Sets × Reps</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Lat Pulldown</td><td class="mono">3 × 12</td><td>Warm up first</td></tr>
+        <tr><td>DB Bench Press</td><td class="mono">3 × 12</td><td>Controlled descent</td></tr>
+        <tr><td>Leg Press</td><td class="mono">3 × 12</td><td>Feet high placement</td></tr>
+        <tr><td>Cable Row</td><td class="mono">3 × 12</td><td>Chest tall throughout</td></tr>
+        <tr><td>Plank (elbows)</td><td class="mono">3 × 30–45s</td><td>Don't let hips drop</td></tr>
+        <tr><td>DB Farmer's Carry</td><td class="mono">3 × 30m</td><td>Shoulders packed, core tight</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- FISH GUIDE -->
+  <div class="section-header">
+    <div class="section-icon">🐟</div>
+    <h2>Fish Guide</h2>
+  </div>
+
+  <div class="supp-table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr><th>Fish</th><th>Why It Works</th><th>Quantity</th><th>How to Cook</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Surmai (Kingfish)</td><td>High omega-3, great for triglycerides</td><td class="mono">150–180g</td><td>Grilled, baked, or pan-seared minimal oil</td></tr>
+        <tr><td>Rawas (Indian Salmon)</td><td>Excellent omega-3, liver-friendly</td><td class="mono">150g</td><td>Grilled or baked</td></tr>
+        <tr><td>Bangda (Mackerel)</td><td>Very high omega-3, affordable</td><td class="mono">150g</td><td>Grilled or baked — avoid frying</td></tr>
+        <tr><td>Rohu</td><td>Widely available, good lean protein</td><td class="mono">180–200g</td><td>Steamed or light curry (no coconut milk)</td></tr>
+        <tr><td>Pomfret</td><td>Low fat, easy to digest</td><td class="mono">150–180g</td><td>Steamed or baked</td></tr>
+        <tr><td>Basa</td><td>Lean, mild, easy to cook</td><td class="mono">200g</td><td>Steamed or grilled</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:12px;color:var(--text-muted);margin-top:10px;padding-left:4px;">⚠️ Avoid: Shark, frequent canned tuna, King Mackerel — higher mercury content</p>
+
+  <!-- EXPECTED PROGRESS -->
+  <div class="section-header">
+    <div class="section-icon">📈</div>
+    <h2>Expected Progress</h2>
+  </div>
+
+  <div class="progress-grid">
+    <div class="progress-card">
+      <span class="timeline-label">Week 1–2</span>
+      <div class="outcome">−2 to 3kg</div>
+      <p style="font-size:12px;color:var(--text-muted);margin-top:8px;">Water + glycogen flush</p>
+    </div>
+    <div class="progress-card">
+      <span class="timeline-label">Month 1</span>
+      <div class="outcome">−3 to 4kg</div>
+      <p style="font-size:12px;color:var(--text-muted);margin-top:8px;">Genuine fat loss begins</p>
+    </div>
+    <div class="progress-card">
+      <span class="timeline-label">Month 3</span>
+      <div class="outcome">−8 to 10kg</div>
+      <p style="font-size:12px;color:var(--text-muted);margin-top:8px;">Visible body composition change</p>
+    </div>
+    <div class="progress-card">
+      <span class="timeline-label">Month 6</span>
+      <div class="outcome">−15 to 18kg</div>
+      <p style="font-size:12px;color:var(--text-muted);margin-top:8px;">Significant milestone</p>
+    </div>
+    <div class="progress-card">
+      <span class="timeline-label">Month 12–15</span>
+      <div class="outcome">~90kg goal</div>
+      <p style="font-size:12px;color:var(--text-muted);margin-top:8px;">Target weight achieved</p>
+    </div>
+  </div>
+
+  <!-- FOODS TO AVOID -->
+  <div class="section-header">
+    <div class="section-icon">🚫</div>
+    <h2>Foods to Avoid</h2>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-label">Always Avoid</div>
+      <ul>
+        <li>Fried food of any kind</li>
+        <li>Maida / white bread / refined flour</li>
+        <li>Sugary drinks and fruit juices</li>
+        <li>Packaged and processed snacks</li>
+        <li>Alcohol — critical for fatty liver</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-label">Limit Strictly</div>
+      <ul>
+        <li>Red meat — max 1–2x per week</li>
+        <li>Full-fat dairy, butter, excess ghee</li>
+        <li>Coconut milk in curries</li>
+        <li>Creamy salad dressings</li>
+        <li>High-fructose fruits (mango, grapes) in excess</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-label">Cooking Rules</div>
+      <ul>
+        <li>Use olive oil spray — not poured oil</li>
+        <li>Prefer grilled, baked, steamed</li>
+        <li>No deep frying or shallow frying</li>
+        <li>Spices OK — avoid heavy oil-based gravies</li>
+        <li>Lemon dressing for salads only</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- HEALTH REMINDERS -->
+  <div class="warning-box">
+    <h3>⚠️ Key Health Reminders</h3>
+    <ul>
+      <li>Get lipid panel + liver enzymes (ALT/AST) checked every 3 months</li>
+      <li>Track waist measurements alongside scale — better marker with fatty liver</li>
+      <li>Flag L-Carnitine to your doctor given co-administration with Lipaglyn</li>
+      <li>If right knee pain worsens on leg day — switch to stationary cycling or pool walking</li>
+      <li>Creatine not included for now — revisit after next doctor consultation and lipid panel</li>
+      <li>Scale may fluctuate — trust the trend over 4 weeks, not daily readings</li>
+      <li>This plan is not a substitute for medical advice — review with your physician</li>
+    </ul>
+  </div>
+
+</div>
+
+<script>
+  function showWorkout(id, btn) {
+    document.querySelectorAll('.workout-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
